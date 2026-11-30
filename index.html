@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#100d0a">
+<title>피클비서실 · 김국진</title>
+<meta name="description" content="잔디 들판 위 다섯 개의 창고 — 골프·코인 자동매매·트레이닝·식단·영어. 클릭하면 각 분야 전문가의 방이 열립니다.">
+<meta property="og:title" content="피클비서실 · 김국진">
+<meta property="og:description" content="잔디 들판 위 다섯 개의 창고, 그 안의 다섯 개의 전문가 방.">
+<meta property="og:image" content="assets/field-5barns.webp">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏢</text></svg>">
+<style>
+  :root{
+    --bg:#100d0a; --bg-2:#171310; --panel:#1d1814; --panel-2:#241d17;
+    --line:rgba(219,167,102,.16); --line-2:rgba(219,167,102,.30);
+    --amber:#d9a05b; --amber-2:#f2cb92; --text:#f5eee5; --muted:#a8998a; --muted-2:#7d7166;
+    --ok:#8bbd73; --wait:#e0b25e; --todo:#d98a6a;
+    --radius:18px; --max:1280px;
+    --shadow:0 24px 60px -30px rgba(0,0,0,.9);
+    --font:"Pretendard","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Malgun Gothic",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:var(--font); color:var(--text); background:var(--bg);
+    -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
+    background-image:
+      radial-gradient(1200px 600px at 12% -10%, rgba(217,160,91,.13), transparent 60%),
+      radial-gradient(900px 500px at 92% 0%, rgba(120,90,60,.16), transparent 60%),
+      linear-gradient(180deg,#13100d 0%, #100d0a 40%, #0d0b09 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+  }
+  img{max-width:100%; display:block}
+  button{font-family:inherit; color:inherit; cursor:pointer}
+  a{color:var(--amber-2)}
+  ::selection{background:rgba(217,160,91,.32)}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:12px max(18px, env(safe-area-inset-left)) 12px max(18px, env(safe-area-inset-right));
+    background:linear-gradient(180deg, rgba(16,13,10,.94), rgba(16,13,10,.72));
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex; align-items:center; gap:12px; min-width:0}
+  .brand-mark{
+    width:40px; height:40px; flex:none; display:grid; place-items:center; font-size:20px;
+    border:1px solid var(--line-2); border-radius:12px;
+    background:linear-gradient(160deg,#2a211a,#1a1511);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .brand-txt{display:flex; flex-direction:column; line-height:1.15; min-width:0}
+  .brand-txt b{font-size:15.5px; letter-spacing:.12em}
+  .brand-txt small{font-size:10.5px; color:var(--muted-2); letter-spacing:.16em; margin-top:3px}
+  .topmeta{display:flex; align-items:center; gap:10px; font-size:12px; color:var(--muted); white-space:nowrap}
+  .topmeta .dot{width:4px; height:4px; border-radius:50%; background:var(--muted-2)}
+  .clock{font-variant-numeric:tabular-nums; color:var(--amber-2); letter-spacing:.04em}
+
+  /* ---------- views ---------- */
+  .view{display:none}
+  .view.is-active{display:block; animation:rise .38s cubic-bezier(.2,.7,.2,1)}
+  @keyframes rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:38px 0 8px; text-align:center}
+  .eyebrow{
+    margin:0 0 14px; font-size:11px; letter-spacing:.34em; color:var(--amber);
+    text-transform:uppercase;
+  }
+  .hero h1{
+    margin:0 0 14px; font-size:clamp(26px,4.4vw,46px); line-height:1.22; letter-spacing:-.035em; font-weight:700;
+    color:#f8f1e6;
+  }
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+    .hero h1{
+      background:linear-gradient(180deg,#fff8ee 20%, #e6c69b 100%);
+      -webkit-background-clip:text; background-clip:text;
+      -webkit-text-fill-color:transparent; color:transparent;
+    }
+  }
+  .hero p{
+    margin:0 auto; max-width:620px; color:var(--muted); font-size:14.5px; line-height:1.75;
+  }
+  .hero .hint{
+    display:inline-flex; align-items:center; gap:7px; margin-top:18px;
+    font-size:12px; color:var(--amber-2); letter-spacing:.04em;
+    padding:7px 14px; border:1px solid var(--line-2); border-radius:999px; background:rgba(217,160,91,.06);
+  }
+  .hint .pulse{width:6px; height:6px; border-radius:50%; background:var(--amber); animation:blink 2.6s infinite}
+  @keyframes blink{0%,100%{opacity:1} 50%{opacity:.25}}
+
+  /* ---------- field ---------- */
+  .field-wrap{position:relative; margin:26px 0 8px}
+  .field{
+    position:relative; width:100%; aspect-ratio:1369/1149;
+    border-radius:26px; overflow:hidden;
+    border:1px solid rgba(219,167,102,.20);
+    box-shadow:0 40px 90px -50px rgba(0,0,0,1), inset 0 0 0 1px rgba(255,255,255,.03);
+    background:#0c0a08;
+  }
+  .field-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+  .field::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 45%, transparent 45%, rgba(8,6,5,.55) 100%);
+  }
+  .pin{
+    position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    background:none; border:0; padding:0; z-index:3;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .pin-dot{
+    position:relative; width:56px; height:56px; border-radius:50%;
+    display:grid; place-items:center; font-size:23px;
+    background:radial-gradient(circle at 32% 28%, rgba(66,52,38,.96), rgba(24,19,15,.96));
+    border:1px solid rgba(226,182,124,.55);
+    box-shadow:0 10px 26px -8px rgba(0,0,0,.95), 0 0 0 6px rgba(217,160,91,.07), inset 0 1px 0 rgba(255,255,255,.12);
+    backdrop-filter:blur(4px);
+    transition:transform .22s cubic-bezier(.2,.7,.2,1), box-shadow .22s, border-color .22s;
+  }
+  .pin-dot::before{
+    content:""; position:absolute; inset:-9px; border-radius:50%;
+    border:1px solid rgba(217,160,91,.28); animation:halo 3.2s ease-out infinite;
+  }
+  @keyframes halo{
+    0%{transform:scale(.86); opacity:.9}
+    70%{transform:scale(1.22); opacity:0}
+    100%{transform:scale(1.22); opacity:0}
+  }
+  .pin-label{
+    font-size:12px; letter-spacing:.02em; padding:5px 11px; border-radius:999px; white-space:nowrap;
+    background:rgba(16,13,10,.88); border:1px solid rgba(219,167,102,.28); color:#f0e3d2;
+    box-shadow:0 8px 18px -10px rgba(0,0,0,.9);
+    transition:background .2s, color .2s, border-color .2s;
+  }
+  .pin:hover .pin-dot, .pin:focus-visible .pin-dot{
+    transform:scale(1.09); border-color:rgba(242,203,146,.95);
+    box-shadow:0 14px 32px -8px rgba(0,0,0,.95), 0 0 0 8px rgba(217,160,91,.18), inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .pin:hover .pin-label, .pin:focus-visible .pin-label{
+    background:linear-gradient(180deg,#e8bd85,#cf9450); color:#241a12; border-color:transparent;
+  }
+  .pin:focus-visible{outline:none}
+
+  /* ---------- quick nav ---------- */
+  .quicknav{
+    display:flex; gap:10px; overflow-x:auto; padding:16px 2px 6px; margin:0 -2px;
+    scrollbar-width:none;
+  }
+  .quicknav::-webkit-scrollbar{display:none}
+  .chip{
+    flex:none; display:inline-flex; align-items:center; gap:8px;
+    padding:10px 15px; border-radius:999px; font-size:13px;
+    background:rgba(29,24,20,.9); border:1px solid var(--line); color:#eadfd2;
+    transition:border-color .18s, background .18s, transform .18s;
+  }
+  .chip:hover{border-color:var(--line-2); background:rgba(43,35,27,.95); transform:translateY(-1px)}
+  .chip .em{font-size:15px}
+  .chip .count{font-size:10.5px; color:var(--amber); letter-spacing:.06em}
+
+  /* ---------- pending strip ---------- */
+  .pending-strip{
+    margin:22px 0 0; padding:16px 18px; border-radius:var(--radius);
+    border:1px solid var(--line); background:linear-gradient(120deg, rgba(224,178,94,.07), rgba(29,24,20,.5));
+    display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px;
+  }
+  .pending-strip .ttl{font-size:11px; letter-spacing:.22em; color:var(--amber); text-transform:uppercase}
+  .pending-strip .item{
+    font-size:12.5px; color:#e8dccd; background:rgba(0,0,0,.22); border:1px solid var(--line);
+    padding:6px 12px; border-radius:999px; text-decoration:none;
+  }
+  .pending-strip .item:hover{border-color:var(--line-2); color:#fff}
+
+  /* ---------- room cards ---------- */
+  .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; padding:26px 0 46px}
+  .card{
+    position:relative; border-radius:var(--radius); overflow:hidden; text-align:left;
+    border:1px solid var(--line); background:var(--panel); padding:0; display:flex; flex-direction:column;
+    transition:transform .2s, border-color .2s, box-shadow .2s;
+  }
+  .card:hover{transform:translateY(-3px); border-color:var(--line-2); box-shadow:var(--shadow)}
+  .card:focus-visible{outline:2px solid var(--amber); outline-offset:3px}
+  .card-thumb{display:block; aspect-ratio:16/10; overflow:hidden; position:relative}
+  .card-thumb img{width:100%; height:100%; object-fit:cover; transition:transform .5s}
+  .card:hover .card-thumb img{transform:scale(1.05)}
+  .card-thumb::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 40%, rgba(20,16,13,.92))}
+  .card-body{padding:14px 16px 16px; display:flex; flex-direction:column; gap:8px}
+  .card-title{display:flex; align-items:center; gap:8px; font-size:15px; font-weight:700; letter-spacing:-.01em}
+  .card-title .em{font-size:16px}
+  .card-desc{font-size:12.5px; color:var(--muted); line-height:1.55}
+  .meter{height:4px; border-radius:999px; background:rgba(255,255,255,.07); overflow:hidden; margin-top:2px}
+  .meter > i{display:block; height:100%; width:0; background:linear-gradient(90deg,#b57c3f,#f2cb92); transition:width .5s}
+  .card-foot{display:flex; justify-content:space-between; align-items:center; font-size:11px; color:var(--muted-2); letter-spacing:.04em}
+  .card-foot .done{color:var(--amber-2)}
+
+  /* ---------- room view ---------- */
+  .room-top{
+    position:sticky; top:65px; z-index:40; display:flex; align-items:center; gap:14px;
+    padding:12px 0; margin:0 0 6px;
+    background:linear-gradient(180deg, rgba(16,13,10,.96) 60%, rgba(16,13,10,0));
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  }
+  .back{
+    display:inline-flex; align-items:center; gap:8px; padding:9px 15px 9px 12px; border-radius:999px;
+    font-size:13px; background:rgba(29,24,20,.94); border:1px solid var(--line-2); color:#f0e3d2;
+    transition:background .18s, transform .18s;
+  }
+  .back:hover{background:rgba(48,39,30,.98); transform:translateX(-2px)}
+  .room-title{display:flex; flex-direction:column; line-height:1.15; min-width:0}
+  .room-title small{font-size:9.5px; letter-spacing:.28em; color:var(--amber); margin-bottom:4px}
+  .room-title b{font-size:16px; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .room-jump{margin-left:auto; display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; max-width:52vw}
+  .room-jump::-webkit-scrollbar{display:none}
+  .jump{
+    flex:none; width:36px; height:36px; border-radius:11px; display:grid; place-items:center; font-size:16px;
+    background:rgba(29,24,20,.9); border:1px solid var(--line); text-decoration:none;
+  }
+  .jump:hover{border-color:var(--line-2)}
+  .jump.is-on{background:rgba(217,160,91,.16); border-color:var(--line-2)}
+
+  .room-body{display:grid; grid-template-columns:1.02fr .98fr; gap:26px; align-items:start; padding-bottom:60px}
+  .room-visual{position:sticky; top:130px}
+  .room-visual .frame{
+    border-radius:22px; overflow:hidden; border:1px solid rgba(219,167,102,.22);
+    box-shadow:0 40px 80px -50px #000; background:#0b0908;
+  }
+  .room-visual img{width:100%; height:auto}
+  .visual-cap{
+    display:flex; justify-content:space-between; gap:12px; padding:12px 6px 0;
+    font-size:11.5px; color:var(--muted-2); letter-spacing:.03em;
+  }
+  .panels{display:flex; flex-direction:column; gap:16px; padding-top:4px}
+
+  .panel{
+    border-radius:var(--radius); border:1px solid var(--line);
+    background:linear-gradient(160deg, rgba(33,27,21,.94), rgba(23,19,15,.94));
+    padding:18px 18px 20px; box-shadow:0 20px 50px -40px #000;
+  }
+  .panel h2{
+    margin:0 0 4px; font-size:13px; letter-spacing:.18em; color:var(--amber); text-transform:uppercase; font-weight:600;
+  }
+  .panel .sub{margin:0 0 14px; font-size:12px; color:var(--muted-2)}
+  .panel p.body{font-size:13.5px; line-height:1.78; color:#e2d7c9; margin:0}
+
+  .status-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:10px}
+  .status{
+    border:1px solid rgba(255,255,255,.06); border-radius:13px; padding:11px 12px;
+    background:rgba(0,0,0,.22); display:flex; flex-direction:column; gap:5px;
+  }
+  .status .lab{font-size:10px; letter-spacing:.12em; color:var(--muted-2); text-transform:uppercase; display:flex; align-items:center; gap:6px}
+  .status .lab i{width:6px; height:6px; border-radius:50%; flex:none}
+  .status.ok .lab i{background:var(--ok); box-shadow:0 0 8px rgba(139,189,115,.7)}
+  .status.wait .lab i{background:var(--wait); box-shadow:0 0 8px rgba(224,178,94,.7)}
+  .status.todo .lab i{background:var(--todo); box-shadow:0 0 8px rgba(217,138,106,.7)}
+  .status.info .lab i{background:var(--muted-2)}
+  .status strong{font-size:13.5px; font-weight:650; letter-spacing:-.01em}
+  .status span.note{font-size:11px; color:var(--muted); line-height:1.5}
+
+  .timeline{list-style:none; margin:0; padding:0 0 0 18px; position:relative}
+  .timeline::before{content:""; position:absolute; left:3px; top:6px; bottom:6px; width:1px; background:linear-gradient(180deg,var(--line-2),transparent)}
+  .timeline li{position:relative; padding:0 0 14px 0; font-size:13px; color:#e4d9cb; line-height:1.6}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline li::before{content:""; position:absolute; left:-18px; top:6px; width:7px; height:7px; border-radius:50%; background:var(--amber); box-shadow:0 0 0 3px rgba(217,160,91,.14)}
+  .timeline b{display:block; font-size:10.5px; letter-spacing:.14em; color:var(--amber-2); text-transform:uppercase; margin-bottom:2px; font-weight:600}
+
+  .checklist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px}
+  .check{
+    display:flex; align-items:flex-start; gap:11px; padding:9px 8px; border-radius:10px; cursor:pointer;
+    transition:background .15s; font-size:13.5px; line-height:1.55; color:#e6dbcd;
+  }
+  .check:hover{background:rgba(255,255,255,.035)}
+  .check input{position:absolute; opacity:0; width:0; height:0}
+  .box{
+    flex:none; width:19px; height:19px; margin-top:1px; border-radius:6px;
+    border:1.5px solid rgba(219,167,102,.42); background:rgba(0,0,0,.25);
+    display:grid; place-items:center; transition:all .16s;
+  }
+  .box svg{width:12px; height:12px; opacity:0; transform:scale(.6); transition:.16s}
+  .check input:checked + .box{background:linear-gradient(160deg,#e8bd85,#c88c46); border-color:transparent}
+  .check input:checked + .box svg{opacity:1; transform:none}
+  .check input:checked ~ .txt{color:var(--muted-2); text-decoration:line-through; text-decoration-color:rgba(168,153,138,.5)}
+  .check input:focus-visible + .box{outline:2px solid var(--amber-2); outline-offset:2px}
+
+  .prog{display:flex; align-items:center; gap:10px; margin-top:14px}
+  .prog .meter{flex:1; margin:0}
+  .prog small{font-size:11px; color:var(--muted-2); font-variant-numeric:tabular-nums; white-space:nowrap}
+
+  textarea{
+    width:100%; min-height:104px; resize:vertical; padding:13px 14px; border-radius:12px;
+    background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.08); color:var(--text);
+    font-family:inherit; font-size:13.5px; line-height:1.7; outline:none;
+    transition:border-color .18s;
+  }
+  textarea::placeholder{color:var(--muted-2)}
+  textarea:focus{border-color:rgba(217,160,91,.5)}
+  .note-foot{display:flex; justify-content:space-between; margin-top:8px; font-size:11px; color:var(--muted-2)}
+
+  .counter-row{display:flex; flex-wrap:wrap; gap:12px}
+  .counter{
+    flex:1 1 150px; border:1px solid rgba(255,255,255,.07); border-radius:14px; padding:13px 14px;
+    background:rgba(0,0,0,.22); display:flex; flex-direction:column; gap:10px;
+  }
+  .counter .c-top{display:flex; justify-content:space-between; align-items:baseline}
+  .counter .c-lab{font-size:11px; letter-spacing:.12em; color:var(--muted-2); text-transform:uppercase}
+  .counter .val{font-size:22px; font-variant-numeric:tabular-nums; color:var(--amber-2); font-weight:600}
+  .counter .val small{font-size:11px; color:var(--muted-2); margin-left:3px; font-weight:400}
+  .counter .c-btns{display:flex; gap:8px}
+  .rbtn{
+    flex:1; padding:7px 0; border-radius:9px; font-size:13px; background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08); transition:.15s;
+  }
+  .rbtn:hover{background:rgba(217,160,91,.16); border-color:var(--line-2)}
+
+  .week{display:flex; flex-direction:column; gap:12px}
+  .cat{border:1px solid rgba(255,255,255,.07); border-radius:13px; padding:12px 13px; background:rgba(0,0,0,.2)}
+  .cat-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:9px}
+  .cat-head b{font-size:13px; letter-spacing:.02em}
+  .cat-head span{font-size:10.5px; color:var(--muted-2)}
+  .days{display:grid; grid-template-columns:repeat(7,1fr); gap:6px}
+  .day{
+    height:clamp(30px, 5.4vw, 38px); border-radius:8px; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.03);
+    font-size:10.5px; color:var(--muted-2); display:grid; place-items:center; transition:.15s;
+  }
+  .day:hover{border-color:var(--line-2); color:var(--amber-2)}
+  .day.on{background:linear-gradient(160deg,#e0b273,#b87c3d); color:#241a12; border-color:transparent; font-weight:700}
+  .cat ul{list-style:none; margin:11px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px}
+  .cat li{font-size:11.5px; color:var(--muted); padding:4px 9px; border-radius:999px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.05)}
+
+  .phr{border:1px solid rgba(255,255,255,.07); border-radius:13px; padding:13px 14px; background:rgba(0,0,0,.22); margin-bottom:10px}
+  .phr:last-child{margin-bottom:0}
+  .phr .en{font-size:14px; line-height:1.55; color:#fbf3e8; margin:0 0 8px; letter-spacing:-.01em}
+  .phr .en em{font-style:normal; color:var(--amber-2); font-weight:700}
+  .phr .ko{margin:0 0 8px; font-size:12.5px; color:var(--muted); line-height:1.6}
+  .phr .meta{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+  .tag{font-size:10.5px; color:var(--muted-2); border:1px solid rgba(255,255,255,.07); padding:3px 8px; border-radius:999px}
+  .copy{
+    margin-left:auto; font-size:11px; padding:4px 10px; border-radius:999px;
+    background:rgba(217,160,91,.12); border:1px solid var(--line-2); color:var(--amber-2);
+  }
+  .copy:hover{background:rgba(217,160,91,.22)}
+
+  .note{font-size:11.5px; color:var(--muted-2); line-height:1.7; margin:12px 0 0}
+  .note b{color:var(--muted)}
+
+  footer{
+    border-top:1px solid var(--line); padding:26px 0 40px; margin-top:10px;
+    font-size:11.5px; color:var(--muted-2); line-height:1.8; text-align:center;
+  }
+  footer b{color:var(--muted)}
+
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translate(-50%,16px); opacity:0; pointer-events:none;
+    background:rgba(30,24,19,.97); border:1px solid var(--line-2); color:var(--amber-2);
+    padding:10px 18px; border-radius:999px; font-size:12.5px; z-index:99; transition:.22s;
+    box-shadow:0 16px 40px -18px #000;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+
+  @media (max-width:1000px){
+    .room-body{grid-template-columns:1fr}
+    .room-visual{position:static; order:-1}
+    .room-jump{max-width:auto}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 14px}
+    .hero{padding:26px 0 4px}
+    .hero p{font-size:13px}
+    .field{border-radius:18px}
+    .pin-dot{width:42px; height:42px; font-size:17px}
+    .pin-label{font-size:10px; padding:3px 7px}
+    .pin{gap:5px}
+    .topmeta .date{display:none}
+    .brand-txt b{font-size:14px}
+    .brand-txt small{font-size:9px; letter-spacing:.1em}
+    .room-top{top:63px}
+    .panel{padding:16px 14px 18px; border-radius:15px}
+    .status-grid{grid-template-columns:1fr 1fr}
+    .cards{grid-template-columns:1fr 1fr; gap:12px; padding-bottom:36px}
+    .card-title{font-size:13px}
+    .card-desc{font-size:11.5px}
+  }
+  @media (max-width:420px){
+    .cards{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important; scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">🏢</span>
+    <div class="brand-txt">
+      <b>피클비서실</b>
+      <small>김국진 · PERSONAL BUREAU</small>
+    </div>
+  </div>
+  <div class="topmeta">
+    <span class="clock" id="clock">--:--</span>
+    <span class="dot" aria-hidden="true"></span>
+    <span class="date" id="today"></span>
+  </div>
+</header>
+
+<!-- ================= HUB ================= -->
+<main class="view is-active" id="view-hub">
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Five Barns · 전문가의 방 다섯</p>
+      <h1>잔디 들판 위 다섯 개의 창고,<br>문을 열면 각 분야 전문가의 방</h1>
+      <p>투박한 함석 지붕 아래에 김국진님의 다섯 가지 일이 들어 있습니다. 창고를 누르면 그 방의 현황과 체크리스트가 열립니다.</p>
+      <span class="hint"><span class="pulse" aria-hidden="true"></span>창고를 눌러 들어가세요</span>
+    </section>
+
+    <div class="field-wrap">
+      <div class="field" id="field">
+        <img class="field-img" src="assets/field-5barns.webp" width="1369" height="1149"
+             alt="넓은 잔디 들판에 다섯 개의 투박한 목조·함석 창고가 떨어져 서 있다" fetchpriority="high">
+      </div>
+    </div>
+
+    <nav class="quicknav" id="quicknav" aria-label="방 바로가기"></nav>
+
+    <div class="pending-strip" id="pendingStrip"></div>
+
+    <section class="cards" id="cards" aria-label="방 목록"></section>
+  </div>
+</main>
+
+<!-- ================= ROOM ================= -->
+<section class="view" id="view-room">
+  <div class="wrap">
+    <div class="room-top">
+      <button class="back" id="backBtn" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        들판으로
+      </button>
+      <div class="room-title">
+        <small id="roomEn">ROOM</small>
+        <b id="roomName">방</b>
+      </div>
+      <div class="room-jump" id="roomJump" aria-label="다른 방"></div>
+    </div>
+
+    <div class="room-body">
+      <div class="room-visual">
+        <div class="frame"><img id="roomImg" src="assets/field-5barns.webp" alt=""></div>
+        <div class="visual-cap">
+          <span id="roomCap">—</span>
+          <span>3D 일러스트 · 피클비서실</span>
+        </div>
+      </div>
+      <div class="panels" id="roomPanels"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>피클비서실</b> · 김국진 · 기재된 사실은 2026년 11월 30일 기준<br>
+    체크·메모는 이 브라우저에만 저장됩니다 (localStorage). 다른 기기·다른 사람과 공유되지 않아요.
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px;text-align:center">이 페이지는 자바스크립트가 필요합니다.</p></noscript>
+
+<script>
+/* =========================================================
+   피클비서실 · 5 barns
+   ========================================================= */
+const STORE = 'pickleBureau.v1';
+
+const store = {
+  get(key, fallback){
+    try { const raw = localStorage.getItem(STORE + '.' + key); return raw === null ? fallback : JSON.parse(raw); }
+    catch(e){ return fallback; }
+  },
+  set(key, val){
+    try { localStorage.setItem(STORE + '.' + key, JSON.stringify(val)); } catch(e){}
+  }
+};
+
+/* ---------- fact data ---------- */
+const ROOMS = [
+  {
+    id:'golf', emoji:'⛳', name:'골프 스튜디오', short:'골프', en:'GOLF STUDIO',
+    img:'assets/golf-studio.webp', alt:'나무 들보와 스크린, 클럽 랙이 있는 골프 스튜디오 내부',
+    x:23, y:37, thumb:'assets/golf-studio.webp',
+    tagline:'스윙·장비·계약을 한 방에서',
+    brief:'2027 시즌은 스릭슨과 이어가는 쪽이 우선입니다. 타이틀리스트 제안은 협의의 배경으로만 전하고, 담당 과장님께 재계약 의사를 먼저 밝히면 조건 협의에 유리합니다.',
+    status:[
+      {tone:'ok',   lab:'스폰서십',    val:'스릭슨 (Srixon)',  note:'2026 시즌 용품 지원 사용 중'},
+      {tone:'wait', lab:'2027 계약',   val:'재계약 협의 중',    note:'타이틀리스트 제안 도착 · 스릭슨 우선'},
+      {tone:'wait', lab:'2026 QT',    val:'결과 미확인',       note:'QT1 9/22 44만원 · QT2 10/31 11만원 결제'},
+      {tone:'todo', lab:'김캐디 정산금', val:'본인인증 대기',     note:'토스페이먼츠 인증 · 11/18 안내 메일 미확인'},
+      {tone:'ok',   lab:'연습',        val:'TPZ 동탄',        note:'룸타석 · 100% 사전 예약제'}
+    ],
+    timeline:[
+      {t:'2026 시즌', d:'스릭슨 용품으로 투어·시합 진행'},
+      {t:'2026. 11.', d:'타이틀리스트에서 2027 용품 계약 제안'},
+      {t:'지금', d:'스릭슨 담당 과장님께 재계약 의사 전달 준비'}
+    ],
+    check:[
+      '스릭슨 담당 과장님께 재계약 문의 연락',
+      '2027 일정·조건 회신 받아 정리',
+      '2026 QT 결과 확인',
+      '김캐디 정산금 본인인증 완료',
+      '다음 연습 티타임 예약'
+    ],
+    notePlaceholder:'오늘 스윙에서 잡은 느낌, 드릴, 다음 레슨 과제를 적어 두세요.',
+    cap:'2027 재계약 협의 · QT · 정산 서류'
+  },
+  {
+    id:'crypto', emoji:'📈', name:'코인 자동매매실', short:'코인', en:'CRYPTO LAB',
+    img:'assets/crypto-lab.webp', alt:'여러 대의 모니터와 서버 랙이 있는 코인 자동매매실 내부',
+    x:47, y:15, thumb:'assets/crypto-lab.webp',
+    tagline:'봇은 켜 두고, 사람은 확인만',
+    brief:'봇은 한번 세팅하면 사람이 개입하지 않는 게 원칙입니다. 대신 서버 비용과 API 권한, 거래소 인증 결과는 주 1회씩 확인해 두세요.',
+    status:[
+      {tone:'ok',   lab:'Bybit 그리드봇', val:'서버 가동 중',   note:'Vultr 도쿄 1GB (gridbot) · 11/26 개설 · 시간당 과금'},
+      {tone:'wait', lab:'OKX',           val:'결과 대기',      note:'입금·거래 제한 해제 서류 11/29 제출'},
+      {tone:'todo', lab:'BingX',         val:'계정 정리',      note:'국내 IP 차단 · 잔고 확인 후 탈퇴'},
+      {tone:'ok',   lab:'Bybit API 키',  val:'출금 권한 없음',  note:'클로드ai · 데모트레이딩 2개'},
+      {tone:'info', lab:'최근 3개월',     val:'강제청산 2건',   note:'MMTUSDT · 10/19, 11/19'}
+    ],
+    check:[
+      '봇 상태·체결 로그 확인',
+      'Vultr 서버 과금 확인',
+      'OKX 인증 결과 메일 확인',
+      'BingX 잔고 확인 후 출금',
+      'API 키 출금 권한 없음 재확인',
+      '주간 손익 기록'
+    ],
+    notePlaceholder:'그리드 간격·범위, 진입과 청산 이유, 다음에 바꿀 파라미터를 적어 두세요.',
+    cap:'Bybit 그리드봇 · OKX · BingX'
+  },
+  {
+    id:'training', emoji:'🏋️', name:'트레이닝 센터', short:'트레이닝', en:'TRAINING CENTER',
+    img:'assets/training-gym.webp', alt:'파워랙과 인조잔디, 웨이트가 갖춰진 트레이닝 센터 내부',
+    x:76, y:36, thumb:'assets/training-gym.webp',
+    tagline:'하체·코어·유산소·모빌리티',
+    brief:'투어를 오래 버티는 건 결국 하체와 회복입니다. 이번 주에 한 칸이라도 더 칠하는 게 목표예요.',
+    check:[],
+    notePlaceholder:'오늘 컨디션, 통증 부위, 무게와 세트 수, 다음 주 조정할 것을 적어 두세요.',
+    cap:'피지컬 퍼포먼스 · 컨디셔닝'
+  },
+  {
+    id:'nutrition', emoji:'🥗', name:'식단 관리실', short:'식단', en:'NUTRITION ROOM',
+    img:'assets/nutrition-kitchen.webp', alt:'스테인리스 조리대와 채소, 보충제가 정리된 식단 관리실 내부',
+    x:23, y:74, thumb:'assets/nutrition-kitchen.webp',
+    tagline:'단백질·수분·세 끼 기록',
+    brief:'근육을 지키고 회복을 앞당기는 건 결국 단백질과 수분입니다. 오늘 몇 끼를 챙겼는지만 세어도 절반은 된 거예요.',
+    check:[
+      '아침 단백질 챙기기',
+      '점심 채소 + 단백질',
+      '저녁 과식 피하기',
+      '물 목표량 채우기',
+      '취침 2시간 전 식사 마무리',
+      '보충제·비타민 챙기기'
+    ],
+    notePlaceholder:'오늘 먹은 것과 대략의 양, 배고팠던 시간대를 적어 두세요.',
+    cap:'스포츠 영양 · 매크로 기록'
+  },
+  {
+    id:'english', emoji:'📖', name:'영어 공부방', short:'영어', en:'ENGLISH STUDY',
+    img:'assets/english-study.webp', alt:'책장과 칠판, 마이크가 놓인 테이블이 있는 영어 공부방 내부',
+    x:71, y:73, thumb:'assets/english-study.webp',
+    tagline:'투어·스폰서십 실전 영어',
+    brief:'스폰서 미팅에서 필요한 문장은 정해져 있습니다. 다섯 문장을 통째로 외워 두면 통화가 훨씬 편해져요.',
+    check:[
+      '다섯 문장 소리 내어 3번씩 말하기',
+      '휴대폰으로 녹음해 다시 듣기',
+      '다음 통화·미팅에서 한 문장 써먹기'
+    ],
+    notePlaceholder:'오늘 연습한 문장과 발음이 어려웠던 부분을 적어 두세요.',
+    cap:'스폰서 · 투어 실전 회화'
+  }
+];
+
+const byId = id => ROOMS.find(r => r.id === id);
+
+const PHRASES = [
+  {id:'p1', en:'Thanks for having me — I really <em>appreciate</em> your support this season.',
+   ko:'초대해 주셔서 감사합니다. 이번 시즌 지원 정말 감사했습니다.', when:'스폰서 미팅 첫 인사', stress:'THANKS for HAVing me'},
+  {id:'p2', en:"I've been playing with a lot of <em>confidence</em> with these clubs.",
+   ko:'이 클럽으로 자신 있게 플레이하고 있습니다.', when:'장비 피드백', stress:'CONfidence'},
+  {id:'p3', en:"I'd love to talk about <em>continuing</em> our partnership next year.",
+   ko:'내년에도 파트너십을 이어가는 이야기를 나누고 싶습니다.', when:'재계약 의사 전달', stress:'PARTnership'},
+  {id:'p4', en:'Could you let me know the <em>timeline</em> for next season\u2019s agreement?',
+   ko:'다음 시즌 계약 일정을 알려 주실 수 있을까요?', when:'일정 문의', stress:'TIMEline'},
+  {id:'p5', en:'Is there anything you need from me for the <em>contract</em>?',
+   ko:'계약 관련해서 제가 준비할 게 있을까요?', when:'서류·절차 확인', stress:'CONtract'}
+];
+
+const TRAIN = [
+  {id:'legs',  name:'하체', items:['스쿼트·데드리프트 (무게·자세 체크)','런지·스플릿 스쿼트','한 발 밸런스 드릴']},
+  {id:'core',  name:'코어', items:['플랭크·사이드 플랭크','데드버그 / 케이블 로테이션','힙 힌지 드릴']},
+  {id:'cardio',name:'유산소', items:['존2 유산소 30분','인터벌 6 × 1분','이동할 때 걸음 수 확보']},
+  {id:'mob',   name:'모빌리티', items:['흉추 회전','고관절 가동성','발목·손목 풀기']}
+];
+const DAYS = ['월','화','수','목','금','토','일'];
+
+/* ---------- helpers ---------- */
+const el = (sel, root = document) => root.querySelector(sel);
+const checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="#241a12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+
+function toast(msg){
+  const t = el('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), 1600);
+}
+
+function checklistHTML(roomId, items){
+  return items.map((txt, i) => `
+    <label class="check">
+      <input type="checkbox" data-check="${roomId}" data-i="${i}">
+      <span class="box" aria-hidden="true">${checkSvg}</span>
+      <span class="txt">${txt}</span>
+    </label>`).join('');
+}
+
+function progressHTML(roomId, label = '완료'){
+  return `<div class="prog">
+    <span class="meter"><i data-prog="${roomId}"></i></span>
+    <small data-progtxt="${roomId}">0 / 0 ${label}</small>
+  </div>`;
+}
+
+/* state helpers */
+function checkState(roomId){
+  const room = byId(roomId);
+  const len = room.check.length;
+  let saved = store.get(roomId + '.check', []);
+  if (!Array.isArray(saved)) saved = [];
+  saved = Array.from({length: len}, (_, i) => !!saved[i]);
+  return saved;
+}
+function saveCheck(roomId, arr){ store.set(roomId + '.check', arr); }
+
+function stats(roomId){
+  const room = byId(roomId);
+  if (room.id === 'training'){
+    const w = store.get('training.week', {});
+    const done = TRAIN.reduce((n, c) => n + Array.from({length:7}, (_, i) => w[c.id + '-' + i] ? 1 : 0).reduce((a, b) => a + b, 0), 0);
+    return {done, total: TRAIN.length * 7};
+  }
+  const s = checkState(roomId);
+  return {done: s.filter(Boolean).length, total: room.check.length};
+}
+
+function refreshProgress(roomId){
+  const {done, total} = stats(roomId);
+  document.querySelectorAll(`[data-prog="${roomId}"]`).forEach(bar => {
+    bar.style.width = total ? (done / total * 100) + '%' : '0%';
+  });
+  document.querySelectorAll(`[data-progtxt="${roomId}"]`).forEach(txt => {
+    txt.textContent = `${done} / ${total} 완료`;
+  });
+  const card = document.querySelector(`.card[data-room="${roomId}"]`);
+  if (card){
+    const fill = card.querySelector('.meter > i');
+    const label = card.querySelector('.done');
+    if (fill) fill.style.width = total ? (done / total * 100) + '%' : '0%';
+    if (label) label.textContent = total ? `${done}/${total}` : '메모';
+  }
+}
+
+/* ---------- hub ---------- */
+function renderHub(){
+  const field = el('#field');
+  ROOMS.forEach(r => {
+    const b = document.createElement('button');
+    b.className = 'pin';
+    b.type = 'button';
+    b.style.setProperty('--x', r.x + '%');
+    b.style.setProperty('--y', r.y + '%');
+    b.setAttribute('data-room', r.id);
+    b.setAttribute('aria-label', r.name + ' 들어가기');
+    b.innerHTML = `<span class="pin-dot" aria-hidden="true">${r.emoji}</span><span class="pin-label">${r.name}</span>`;
+    b.addEventListener('click', () => go(r.id));
+    field.appendChild(b);
+  });
+
+  const qn = el('#quicknav');
+  ROOMS.forEach(r => {
+    const a = document.createElement('a');
+    a.className = 'chip';
+    a.href = '#/' + r.id;
+    a.innerHTML = `<span class="em" aria-hidden="true">${r.emoji}</span>${r.name}`;
+    qn.appendChild(a);
+  });
+
+  const wait = [];
+  ROOMS.forEach(r => (r.status || []).forEach(s => {
+    if (s.tone === 'wait' || s.tone === 'todo') wait.push({room:r, s});
+  }));
+  el('#pendingStrip').innerHTML = wait.length
+    ? `<span class="ttl">대기 중</span>` + wait.map(w =>
+        `<a class="item" href="#/${w.room.id}">${w.room.emoji} ${w.s.lab} · ${w.s.val}</a>`).join('')
+    : `<span class="ttl">대기 중</span><span class="item">없음 — 전부 정리됐어요</span>`;
+
+  el('#cards').innerHTML = ROOMS.map(r => `
+    <button class="card" data-room="${r.id}" type="button">
+      <span class="card-thumb"><img src="${r.thumb}" alt="" loading="lazy"></span>
+      <span class="card-body">
+        <span class="card-title"><span class="em" aria-hidden="true">${r.emoji}</span>${r.name}</span>
+        <span class="card-desc">${r.tagline}</span>
+        <span class="meter"><i></i></span>
+        <span class="card-foot"><span>${r.en}</span><span class="done">—</span></span>
+      </span>
+    </button>`).join('');
+  el('#cards').querySelectorAll('.card').forEach(c => {
+    c.addEventListener('click', () => go(c.dataset.room));
+  });
+  ROOMS.forEach(r => refreshProgress(r.id));
+}
+
+/* ---------- room panels ---------- */
+function statusHTML(status){
+  return `<div class="status-grid">` + status.map(s => `
+    <div class="status ${s.tone}">
+      <span class="lab"><i aria-hidden="true"></i>${s.lab}</span>
+      <strong>${s.val}</strong>
+      <span class="note">${s.note}</span>
+    </div>`).join('') + `</div>`;
+}
+
+function panelsFor(r){
+  const head = `
+    <div class="panel">
+      <h2>브리핑</h2>
+      <p class="body">${r.brief}</p>
+    </div>`;
+
+  const notePanel = `
+    <div class="panel">
+      <h2>${r.id === 'golf' ? '스윙 메모' : r.id === 'crypto' ? '포지션 · 파라미터 메모' : r.id === 'training' ? '컨디셔닝 노트' : r.id === 'nutrition' ? '식단 기록' : '오늘의 연습 메모'}</h2>
+      <p class="sub">이 브라우저에 자동 저장됩니다.</p>
+      <textarea data-note="${r.id}.note" placeholder="${r.notePlaceholder}"></textarea>
+      <div class="note-foot"><span>자동 저장</span><span data-notetxt="${r.id}.note">—</span></div>
+    </div>`;
+
+  const checkPanel = (title, sub) => `
+    <div class="panel">
+      <h2>${title}</h2>
+      <p class="sub">${sub}</p>
+      <ul class="checklist">${checklistHTML(r.id, r.check)}</ul>
+      ${progressHTML(r.id)}
+    </div>`;
+
+  if (r.id === 'golf'){
+    return head + `
+      <div class="panel">
+        <h2>현재 상태</h2>
+        <p class="sub">메일·결제 기록 기준 · 2026.11.30</p>
+        ${statusHTML(r.status)}
+      </div>
+      <div class="panel">
+        <h2>계약 흐름</h2>
+        <ul class="timeline">${r.timeline.map(t => `<li><b>${t.t}</b>${t.d}</li>`).join('')}</ul>
+      </div>` + checkPanel('이번 주 체크리스트', '계약과 서류, 연습까지 한 줄씩.') + notePanel;
+  }
+
+  if (r.id === 'crypto'){
+    return head + `
+      <div class="panel">
+        <h2>현재 상태</h2>
+        <p class="sub">거래소·서버 기록 기준 · 2026.11.30</p>
+        ${statusHTML(r.status)}
+      </div>` + checkPanel('운영 루틴', '주 1회 돌리면 충분한 확인 항목입니다.') + notePanel + `
+      <div class="panel">
+        <h2>보안 메모</h2>
+        <p class="body">Bybit API 키는 <b>출금 권한 없이</b> 유지하세요. 키를 새로 만들면 권한 설정을 다시 확인하고, 서버 비용은 시간당 과금이니 쓰지 않는 인스턴스는 바로 정리하는 편이 좋습니다.</p>
+      </div>`;
+  }
+
+  if (r.id === 'training'){
+    const week = TRAIN.map(c => `
+      <div class="cat" data-cat="${c.id}">
+        <div class="cat-head"><b>${c.name}</b><span data-catcount="${c.id}">0 / 7</span></div>
+        <div class="days">${DAYS.map((d, i) => `<button class="day" type="button" data-day="${c.id}" data-i="${i}" aria-label="${c.name} ${d}요일">${d}</button>`).join('')}</div>
+        <ul>${c.items.map(t => `<li>${t}</li>`).join('')}</ul>
+      </div>`).join('');
+    return head + `
+      <div class="panel">
+        <h2>이번 주 트레이닝</h2>
+        <p class="sub">한 칸씩 눌러 이번 주 기록을 채우세요. 월요일이 시작이에요.</p>
+        <div class="week">${week}</div>
+        <p class="note"><b>참고</b> · TPI Korea 레벨 1~3 세미나와 액티브 회원 이력이 있어요. 스윙 교정과 함께 보면 하체·코어 루틴을 골프 동작에 맞춰 조정하기 쉽습니다.</p>
+      </div>` + notePanel;
+  }
+
+  if (r.id === 'nutrition'){
+    return head + `
+      <div class="panel">
+        <h2>오늘의 카운터</h2>
+        <p class="sub">오늘 먹은 만큼 눌러 주세요. 자정에 직접 초기화할 수 있어요.</p>
+        <div class="counter-row">
+          <div class="counter">
+            <div class="c-top"><span class="c-lab">물</span><span class="val"><span data-count="water">0</span><small>/ 8잔</small></span></div>
+            <div class="c-btns">
+              <button class="rbtn" type="button" data-count-btn="water" data-delta="-1" aria-label="물 한 잔 줄이기">−</button>
+              <button class="rbtn" type="button" data-count-btn="water" data-delta="1" aria-label="물 한 잔 늘리기">+</button>
+            </div>
+          </div>
+          <div class="counter">
+            <div class="c-top"><span class="c-lab">단백질 끼니</span><span class="val"><span data-count="protein">0</span><small>/ 3끼</small></span></div>
+            <div class="c-btns">
+              <button class="rbtn" type="button" data-count-btn="protein" data-delta="-1" aria-label="단백질 끼니 줄이기">−</button>
+              <button class="rbtn" type="button" data-count-btn="protein" data-delta="1" aria-label="단백질 끼니 늘리기">+</button>
+            </div>
+          </div>
+        </div>
+      </div>` + checkPanel('오늘 체크리스트', '기록만 해도 하루가 정리됩니다.') + notePanel + `
+      <div class="panel">
+        <h2>참고</h2>
+        <p class="body">근육 유지와 회복이 목적이면 체중 1kg당 단백질 1.4~2.0g 범위가 일반적으로 권장됩니다(국제스포츠영양학회 ISSN 권고). 실제 필요량은 체중·훈련량·목표에 따라 다르니 본인 기준으로 조정하세요.</p>
+        <p class="note">이 페이지는 기록용이고 의학적 조언이 아닙니다.</p>
+      </div>`;
+  }
+
+  /* english */
+  const phr = PHRASES.map(p => `
+    <div class="phr">
+      <p class="en">${p.en}</p>
+      <p class="ko">${p.ko}</p>
+      <div class="meta">
+        <span class="tag">${p.when}</span>
+        <span class="tag">강세 ${p.stress}</span>
+        <button class="copy" type="button" data-copy="${p.en.replace(/<[^>]+>/g,'').replace(/"/g,'&quot;')}">복사</button>
+      </div>
+    </div>`).join('');
+  return head + `
+    <div class="panel">
+      <h2>스폰서 · 투어 회화 5선</h2>
+      <p class="sub">굵은 단어에 힘을 주고, 문장 전체를 통째로 외워 두세요.</p>
+      ${phr}
+    </div>` + checkPanel('오늘의 연습', '5분이면 충분합니다.') + notePanel;
+}
+
+/* ---------- routing ---------- */
+let current = 'hub';
+
+function go(id, push = true){
+  const target = byId(id) ? id : 'hub';
+  if (push){
+    const hash = target === 'hub' ? '#/' : '#/' + target;
+    if (location.hash !== hash) { location.hash = hash; return; }
+  }
+  paint(target);
+}
+
+function paint(id){
+  current = id;
+  const hub = el('#view-hub'), room = el('#view-room');
+  if (id === 'hub'){
+    hub.classList.add('is-active');
+    room.classList.remove('is-active');
+    document.title = '피클비서실 · 김국진';
+    window.scrollTo(0, 0);
+    return;
+  }
+  const r = byId(id);
+  hub.classList.remove('is-active');
+  room.classList.add('is-active');
+
+  el('#roomEn').textContent = r.en;
+  el('#roomName').textContent = r.name;
+  const img = el('#roomImg');
+  img.src = r.img; img.alt = r.alt;
+  el('#roomCap').textContent = r.cap;
+  document.title = r.name + ' · 피클비서실';
+
+  el('#roomJump').innerHTML = ROOMS.map(x =>
+    `<a class="jump ${x.id === id ? 'is-on' : ''}" href="#/${x.id}" title="${x.name}" aria-label="${x.name}">${x.emoji}</a>`
+  ).join('');
+
+  el('#roomPanels').innerHTML = panelsFor(r);
+  hydrateNotes();
+  hydrateChecks();
+  hydrateCounters();
+  hydrateWeek();
+  refreshProgress(id);
+  window.scrollTo({top:0, behavior:'auto'});
+}
+
+function hydrateChecks(){
+  const roomId = current;
+  if (!byId(roomId) || !byId(roomId).check.length) return;
+  const state = checkState(roomId);
+  document.querySelectorAll(`input[data-check="${roomId}"]`).forEach(inp => {
+    const i = +inp.dataset.i;
+    inp.checked = !!state[i];
+  });
+}
+function hydrateNotes(){
+  document.querySelectorAll('textarea[data-note]').forEach(ta => {
+    const key = ta.dataset.note;
+    const saved = store.get(key, '');
+    ta.value = saved || '';
+    updateNoteTxt(key, ta.value);
+    let timer;
+    ta.addEventListener('input', () => {
+      const v = ta.value;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        store.set(key, v);
+        updateNoteTxt(key, v, true);
+      }, 320);
+      updateNoteTxt(key, v);
+    });
+  });
+}
+function updateNoteTxt(key, val, saved){
+  document.querySelectorAll(`[data-notetxt="${key}"]`).forEach(s => {
+    s.textContent = saved ? '저장됨 ✓' : (val ? val.length + '자' : '—');
+    if (saved) setTimeout(() => { s.textContent = val ? val.length + '자' : '—'; }, 1400);
+  });
+}
+function hydrateCounters(){
+  const c = store.get('nutrition.counters', {water:0, protein:0});
+  document.querySelectorAll('[data-count]').forEach(s => {
+    s.textContent = c[s.dataset.count] || 0;
+  });
+}
+function hydrateWeek(){
+  const w = store.get('training.week', {});
+  document.querySelectorAll('[data-day]').forEach(b => {
+    const k = b.dataset.day + '-' + b.dataset.i;
+    b.classList.toggle('on', !!w[k]);
+  });
+  TRAIN.forEach(c => {
+    let n = 0;
+    for (let i = 0; i < 7; i++) if (w[c.id + '-' + i]) n++;
+    document.querySelectorAll(`[data-catcount="${c.id}"]`).forEach(s => s.textContent = n + ' / 7');
+  });
+}
+
+/* ---------- events ---------- */
+document.addEventListener('change', e => {
+  const inp = e.target.closest('input[data-check]');
+  if (!inp) return;
+  const roomId = inp.dataset.check;
+  const state = checkState(roomId);
+  state[+inp.dataset.i] = inp.checked;
+  saveCheck(roomId, state);
+  refreshProgress(roomId);
+  const room = byId(roomId);
+  if (state.every(Boolean) && room.check.length) toast(room.name + ' 체크리스트 완료! 🎉');
+});
+
+document.addEventListener('click', e => {
+  const cbtn = e.target.closest('[data-count-btn]');
+  if (cbtn){
+    const c = store.get('nutrition.counters', {water:0, protein:0});
+    const key = cbtn.dataset.countBtn;
+    c[key] = Math.max(0, Math.min(12, (c[key] || 0) + (+cbtn.dataset.delta)));
+    store.set('nutrition.counters', c);
+    hydrateCounters();
+    return;
+  }
+
+  const day = e.target.closest('[data-day]');
+  if (day){
+    const w = store.get('training.week', {});
+    const k = day.dataset.day + '-' + day.dataset.i;
+    w[k] = !w[k];
+    store.set('training.week', w);
+    day.classList.toggle('on', !!w[k]);
+    hydrateWeek();
+    return;
+  }
+
+  const cp = e.target.closest('[data-copy]');
+  if (cp){
+    const text = cp.dataset.copy;
+    const done = () => { cp.textContent = '복사됨'; setTimeout(() => cp.textContent = '복사', 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(done);
+    else {
+      const t = document.createElement('textarea');
+      t.value = text; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); } catch(err){}
+      document.body.removeChild(t); done();
+    }
+  }
+});
+
+el('#backBtn').addEventListener('click', () => go('hub'));
+
+function route(){
+  const m = (location.hash || '').replace(/^#\/?/, '');
+  paint(byId(m) ? m : 'hub', false);
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && current !== 'hub') go('hub');
+});
+
+/* clock */
+function tick(){
+  const now = new Date();
+  const t = new Intl.DateTimeFormat('ko-KR', {timeZone:'Asia/Seoul', hour:'2-digit', minute:'2-digit', hour12:false});
+  const d = new Intl.DateTimeFormat('ko-KR', {timeZone:'Asia/Seoul', month:'long', day:'numeric', weekday:'short'});
+  el('#clock').textContent = t.format(now);
+  el('#today').textContent = d.format(now);
+}
+tick(); setInterval(tick, 15000);
+
+/* boot */
+renderHub();
+route();
+</script>
+</body>
+</html>
