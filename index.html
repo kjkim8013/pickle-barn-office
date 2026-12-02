@@ -794,7 +794,7 @@ function panelsFor(r){
 
   const notePanel = `
     <div class="panel">
-      <h2>${r.id === 'golf' ? '스윙 메모' : r.id === 'crypto' ? '포지션 · 파라미터 메모' : r.id === 'training' ? '컨디셔닝 노트' : r.id === 'nutrition' ? '식단 기록' : '오늘의 연습 메모'}</h2>
+      <h2>${r.id === 'golf' ? '스윙 메모' : r.id === 'crypto' ? '포지션 · 파라미터 메모' : r.id === 'training' ? '컨디셔닝 노트' : r.id === 'nutrition' ? '식단 기록' : r.id === 'commerce' ? '제휴마케팅 & 상품 메모' : '오늘의 연습 메모'}</h2>
       <p class="sub">이 브라우저에 자동 저장됩니다.</p>
       <textarea data-note="${r.id}.note" placeholder="${r.notePlaceholder}"></textarea>
       <div class="note-foot"><span>자동 저장</span><span data-notetxt="${r.id}.note">—</span></div>
