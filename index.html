@@ -1255,7 +1255,11 @@ document.addEventListener('click', e => {
   const cp = e.target.closest('[data-copy]');
   if (cp){
     const text = cp.dataset.copy;
-    const done = () => { cp.textContent = '복사됨'; setTimeout(() => cp.textContent = '복사', 1500); };
+    const done = () => {
+      cp.textContent = '복사됨';
+      toast('복사했어요 · 붙여넣기 하세요');
+      setTimeout(() => cp.textContent = '복사', 1500);
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(done);
     else {
       const t = document.createElement('textarea');
