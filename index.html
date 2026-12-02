@@ -890,14 +890,6 @@ function panelsFor(r){
         <button class="copy" type="button" data-copy="${p.en.replace(/<[^>]+>/g,'').replace(/"/g,'&quot;')}">복사</button>
       </div>
     </div>`).join('');
-  return head + `
-    <div class="panel">
-      <h2>스폰서 · 투어 회화 5선</h2>
-      <p class="sub">굵은 단어에 힘을 주고, 문장 전체를 통째로 외워 두세요.</p>
-      ${phr}
-    </div>` + checkPanel('오늘의 연습', '5분이면 충분합니다.') + notePanel;
-}
-
   if (r.id === 'commerce'){
     const quickLinks = `
       <div class="panel">
@@ -987,6 +979,14 @@ https://open.kakao.com/o/gg64niZi
         ${statusHTML(r.status)}
       </div>` + templates + checkPanel('커머스 운영 루틴', '매일 10시·21시 핫딜과 채널 관리 체크리스트') + notePanel;
   }
+
+  return head + `
+    <div class="panel">
+      <h2>스폰서 · 투어 회화 5선</h2>
+      <p class="sub">굵은 단어에 힘을 주고, 문장 전체를 통째로 외워 두세요.</p>
+      ${phr}
+    </div>` + checkPanel('오늘의 연습', '5분이면 충분합니다.') + notePanel;
+}
 
 /* ---------- routing ---------- */
 let current = 'hub';
