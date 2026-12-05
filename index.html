@@ -402,6 +402,42 @@
   .cat ul{list-style:none; margin:11px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px}
   .cat li{font-size:11.5px; color:var(--muted); padding:4px 9px; border-radius:999px; background:#fff; border:1px solid rgba(120,92,58,.12)}
 
+  .routine{
+    border:1px solid rgba(120,92,58,.16); border-radius:14px; padding:13px 13px 14px;
+    background:linear-gradient(180deg,#fbf7ef,#fffdf9); margin-bottom:12px;
+  }
+  .routine:last-child{margin-bottom:0}
+  .routine-head{
+    display:flex; justify-content:space-between; align-items:baseline; gap:6px 12px; flex-wrap:wrap;
+    padding-bottom:10px; border-bottom:1px dashed rgba(120,92,58,.24);
+  }
+  .routine-head b{font-size:14px; letter-spacing:-.01em; color:#2b2118}
+  .routine-head .parts{font-size:11px; color:var(--muted-2); margin-left:7px}
+  .routine-head .meta{font-size:10.5px; letter-spacing:.05em; color:var(--amber-2); font-variant-numeric:tabular-nums}
+  .routine-list{list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:7px}
+  .routine-list li{
+    display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 12px; align-items:baseline;
+    padding:8px 10px; border-radius:10px; background:#fff; border:1px solid rgba(120,92,58,.1);
+  }
+  .routine-list .ex{font-size:12.5px; line-height:1.5; color:#33281c}
+  .routine-list .ex i{
+    font-style:normal; font-weight:700; color:var(--amber-2); margin-right:7px;
+    font-variant-numeric:tabular-nums; font-size:11.5px;
+  }
+  .routine-list .load{
+    font-size:11.5px; color:#5a4732; font-variant-numeric:tabular-nums; text-align:right; line-height:1.5;
+  }
+  .routine-list .memo{grid-column:1 / -1; font-size:10.5px; color:var(--muted-2); line-height:1.5}
+  .routine-goal{
+    margin:11px 0 0; padding:9px 11px; border-radius:10px; font-size:11.5px; line-height:1.6; color:#5a4732;
+    background:rgba(181,118,42,.09); border:1px dashed rgba(181,118,42,.34);
+  }
+  .routine-goal b{color:var(--amber-2); letter-spacing:.04em; margin-right:7px}
+  @media (max-width:520px){
+    .routine-list li{grid-template-columns:1fr}
+    .routine-list .load{text-align:left; color:var(--muted)}
+  }
+
   .phr{border:1px solid rgba(120,92,58,.14); border-radius:13px; padding:13px 14px; background:#faf5ec; margin-bottom:10px}
   .phr:last-child{margin-bottom:0}
   .phr .en{font-size:14px; line-height:1.55; color:#2b2118; margin:0 0 8px; letter-spacing:-.01em}
@@ -657,8 +693,8 @@ const ROOMS = [
     id:'training', emoji:'🏋️', name:'트레이닝 센터', short:'트레이닝', en:'TRAINING CENTER',
     img:'assets/training-gym.webp', alt:'파워랙과 인조잔디, 웨이트가 갖춰진 트레이닝 센터 내부',
     x:76, y:36, thumb:'assets/training-gym.webp',
-    tagline:'하체·코어·유산소·모빌리티',
-    brief:'투어를 오래 버티는 건 결국 하체와 회복입니다. 이번 주에 한 칸이라도 더 칠하는 게 목표예요.',
+    tagline:'상체·하체·코어 고정 루틴',
+    brief:'2026.12.05에 확정한 고정 루틴입니다. 상체(등·가슴·어깨·이두)는 매주, 하체+코어는 골프·허리 보호 버전으로 주 1~2회. 무게는 그날 컨디션에 맞춰 한 단계씩 조절하고, 이번 주에 한 칸이라도 더 칠하는 게 목표예요.',
     check:[],
     notePlaceholder:'오늘 컨디션, 통증 부위, 무게와 세트 수, 다음 주 조정할 것을 적어 두세요.',
     cap:'피지컬 퍼포먼스 · 컨디셔닝'
@@ -706,12 +742,41 @@ const PHRASES = [
 ];
 
 const TRAIN = [
-  {id:'legs',  name:'하체', items:['스쿼트·데드리프트 (무게·자세 체크)','런지·스플릿 스쿼트','한 발 밸런스 드릴']},
-  {id:'core',  name:'코어', items:['플랭크·사이드 플랭크','데드버그 / 케이블 로테이션','힙 힌지 드릴']},
+  {id:'upper', name:'상체', items:['인클라인 덤벨 프레스','랫 풀다운','체스트 프레스 머신','시티드 케이블 로우','덤벨 숄더 프레스','덤벨 해머 컬']},
+  {id:'lower', name:'하체 + 코어', items:['원레그 레그프레스','덤벨 루마니안 데드리프트','힙 쓰러스트','힙 어브덕션 머신','케이블 팔로프 프레스','데드버그']},
   {id:'cardio',name:'유산소', items:['존2 유산소 30분','인터벌 6 × 1분','이동할 때 걸음 수 확보']},
   {id:'mob',   name:'모빌리티', items:['흉추 회전','고관절 가동성','발목·손목 풀기']}
 ];
 const DAYS = ['월','화','수','목','금','토','일'];
+
+/* 2026-12-05 확정 고정 루틴 — 상체 / 하체+코어 */
+const ROUTINES = [
+  {
+    id:'upper', emoji:'💪', name:'상체', parts:'등 · 가슴 · 어깨 · 이두',
+    meta:'2026.12.05 기준 · 약 45~50분',
+    goal:'체스트 프레스 40kg 12개 채우기 · 시티드 로우 전 세트 40kg 도전',
+    moves:[
+      {n:'인클라인 덤벨 프레스', v:'16kg × 12회 × 4세트'},
+      {n:'랫 풀다운', v:'45kg × 12회 (1세트) → 40kg × 12회 (3세트)'},
+      {n:'체스트 프레스 머신', v:'40kg × 10회 × 3세트'},
+      {n:'시티드 케이블 로우', v:'35kg × 12회 (1세트) → 40kg × 12회 (2세트)'},
+      {n:'덤벨 숄더 프레스', v:'14kg × 12회 × 3세트'},
+      {n:'덤벨 해머 컬', v:'8kg × 12회 × 3세트'}
+    ]
+  },
+  {
+    id:'lower', emoji:'🦵', name:'하체 + 코어', parts:'골프 · 허리 보호 버전',
+    meta:'주 1~2회 · 약 45~50분',
+    moves:[
+      {n:'원레그 레그프레스', v:'한 발씩 10~12회 × 3세트', memo:'20~30kg부터'},
+      {n:'덤벨 루마니안 데드리프트', v:'12회 × 3세트', memo:'한 손 10~14kg · 무릎 살짝 굽히고 정강이 중간까지만'},
+      {n:'힙 쓰러스트 (스미스/바벨)', v:'12회 × 3세트', memo:'20~30kg'},
+      {n:'힙 어브덕션 머신', v:'15회 × 3세트', memo:'30~40kg · 골반 흔들림 방지'},
+      {n:'케이블 팔로프 프레스', v:'좌우 각 12회 × 3세트', memo:'10~15kg · 회전 버티기'},
+      {n:'데드버그', v:'좌우 교차 16회 × 3세트', memo:'허리 바닥에 딱 붙이기'}
+    ]
+  }
+];
 
 /* ---------- helpers ---------- */
 const el = (sel, root = document) => root.querySelector(sel);
@@ -909,6 +974,20 @@ function panelsFor(r){
   }
 
   if (r.id === 'training'){
+    const routines = ROUTINES.map(rt => `
+      <div class="routine">
+        <div class="routine-head">
+          <div><b>${rt.emoji} ${rt.name}</b><span class="parts">${rt.parts}</span></div>
+          <span class="meta">${rt.meta}</span>
+        </div>
+        <ol class="routine-list">${rt.moves.map((m, i) => `
+          <li>
+            <span class="ex"><i>${i + 1}</i>${m.n}</span>
+            <span class="load">${m.v}</span>
+            ${m.memo ? `<span class="memo">${m.memo}</span>` : ''}
+          </li>`).join('')}</ol>
+        ${rt.goal ? `<p class="routine-goal"><b>다음 목표</b>${rt.goal}</p>` : ''}
+      </div>`).join('');
     const week = TRAIN.map(c => `
       <div class="cat" data-cat="${c.id}">
         <div class="cat-head"><b>${c.name}</b><span data-catcount="${c.id}">0 / 7</span></div>
@@ -916,6 +995,11 @@ function panelsFor(r){
         <ul>${c.items.map(t => `<li>${t}</li>`).join('')}</ul>
       </div>`).join('');
     return head + `
+      <div class="panel">
+        <h2>고정 루틴</h2>
+        <p class="sub">상체는 매주, 하체+코어는 주 1~2회. 무게와 세트는 그날 컨디션에 맞춰 조절하세요.</p>
+        ${routines}
+      </div>
       <div class="panel">
         <h2>이번 주 트레이닝</h2>
         <p class="sub">한 칸씩 눌러 이번 주 기록을 채우세요. 월요일이 시작이에요.</p>
