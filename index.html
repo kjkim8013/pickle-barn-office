@@ -387,20 +387,57 @@
   }
   .rbtn:hover{background:rgba(181,118,42,.12); border-color:var(--line-2)}
 
-  .week{display:flex; flex-direction:column; gap:12px}
-  .cat{border:1px solid rgba(120,92,58,.14); border-radius:13px; padding:12px 13px; background:#fbf7ef}
-  .cat-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:9px}
-  .cat-head b{font-size:13px; letter-spacing:.02em; color:#2b2118}
-  .cat-head span{font-size:10.5px; color:var(--muted-2)}
-  .days{display:grid; grid-template-columns:repeat(7,1fr); gap:6px}
-  .day{
-    height:clamp(30px, 5.4vw, 38px); border-radius:8px; border:1px solid rgba(120,92,58,.16); background:#fff;
-    font-size:10.5px; color:var(--muted-2); display:grid; place-items:center; transition:.15s;
+  /* 주 6일 스케줄 · 이번 주 체크 */
+  .sched{border:1px solid rgba(120,92,58,.16); border-radius:14px; overflow:hidden; background:rgba(120,92,58,.13)}
+  .sched-head,.sched-row{display:grid; grid-template-columns:54px minmax(0,1.06fr) minmax(0,.94fr) minmax(0,1.12fr); gap:1px}
+  .sched-head > span{background:#f4ecdd; padding:7px 6px; font-size:9.5px; letter-spacing:.12em; color:var(--muted-2); text-align:center}
+  .sched-row + .sched-row{margin-top:1px}
+  .sched-day{background:#fbf7ef; padding:9px 4px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px}
+  .sched-day b{font-size:13.5px; color:#2b2118; line-height:1}
+  .sched-day small{font-size:8.5px; letter-spacing:.02em; color:var(--muted-2); white-space:nowrap}
+  .sched-day.is-today{background:linear-gradient(160deg,#fbeacd,#f2dcb4)}
+  .sched-day.is-today b{color:var(--amber-2)}
+  .sched-cell{
+    border:0; background:#fff; text-align:left; padding:8px 8px 9px; min-width:0;
+    display:flex; flex-direction:column; gap:3px; transition:background .14s;
   }
-  .day:hover{border-color:var(--line-2); color:var(--amber-2)}
-  .day.on{background:linear-gradient(160deg,#f2cb96,#d09a4d); color:#3a2408; border-color:transparent; font-weight:700}
-  .cat ul{list-style:none; margin:11px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px}
-  .cat li{font-size:11.5px; color:var(--muted); padding:4px 9px; border-radius:999px; background:#fff; border:1px solid rgba(120,92,58,.12)}
+  .sched-cell:hover{background:#fffaf0}
+  .sched-cell .t{display:flex; align-items:flex-start; gap:5px; font-size:11.5px; font-weight:650; color:#33281c; line-height:1.35; letter-spacing:-.01em}
+  .sched-cell .t .dot{
+    flex:none; width:11px; height:11px; margin-top:2px; border-radius:50%;
+    border:1.5px solid rgba(150,110,60,.42); background:#fff; color:transparent;
+    display:grid; place-items:center; font-size:7.5px; line-height:1; font-style:normal; transition:.15s;
+  }
+  .sched-cell .s{font-size:9.5px; color:var(--muted-2); line-height:1.4; padding-left:16px}
+  .sched-cell.on{background:linear-gradient(160deg,#fbeed6,#f5e0bd)}
+  .sched-cell.on .t{color:#7c4d10}
+  .sched-cell.on .dot{background:linear-gradient(160deg,#efc489,#cf9a4d); border-color:transparent; color:#3a2408}
+  .sched-cell.on .s{color:#9b7a4c}
+  .sched-rest{grid-column:2 / -1; background:#fbf7ef; display:flex; align-items:center; gap:7px; padding:9px 10px; font-size:11.5px; color:var(--muted)}
+  .sched-rest b{font-size:11.5px; color:#4a3d2e}
+  @media (max-width:520px){
+    .sched-head,.sched-row{grid-template-columns:38px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+    .sched-head > span{font-size:8.5px; letter-spacing:.03em; padding:6px 3px}
+    .sched-day{padding:7px 3px}
+    .sched-day b{font-size:12px}
+    .sched-day small{font-size:7.5px}
+    .sched-cell{padding:7px 5px}
+    .sched-cell .t{font-size:10px; gap:4px}
+    .sched-cell .t .dot{width:9px; height:9px; margin-top:1.5px; font-size:6.5px}
+    .sched-cell .s{font-size:8.5px; padding-left:13px}
+    .sched-rest{font-size:10.5px; padding:8px 9px}
+  }
+  .dbadge{
+    display:inline-block; margin-left:7px; padding:2px 7px; border-radius:999px; vertical-align:1px;
+    font-size:9.5px; letter-spacing:.03em; color:var(--amber-2); white-space:nowrap;
+    background:rgba(181,118,42,.1); border:1px solid rgba(181,118,42,.32);
+  }
+  .sub-moves{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+  .sub-move{
+    display:inline-flex; align-items:baseline; gap:5px; padding:5px 9px; border-radius:9px;
+    font-size:11.5px; color:#33281c; background:#fff; border:1px solid rgba(120,92,58,.12);
+  }
+  .sub-move i{font-style:normal; font-size:10px; color:var(--muted-2)}
 
   .routine{
     border:1px solid rgba(120,92,58,.16); border-radius:14px; padding:13px 13px 14px;
@@ -693,8 +730,8 @@ const ROOMS = [
     id:'training', emoji:'🏋️', name:'트레이닝 센터', short:'트레이닝', en:'TRAINING CENTER',
     img:'assets/training-gym.webp', alt:'파워랙과 인조잔디, 웨이트가 갖춰진 트레이닝 센터 내부',
     x:76, y:36, thumb:'assets/training-gym.webp',
-    tagline:'상체·하체·힙 고정 루틴',
-    brief:'2026.12.06에 실제 수행으로 확정한 고정 루틴입니다. 상체(등·가슴·어깨·이두)는 매주, 하체+힙은 골프·허리 보호 버전으로 주 1~2회. 무게는 그날 컨디션에 맞춰 한 단계씩 조절하고, 이번 주에 한 칸이라도 더 칠하는 게 목표예요.',
+    tagline:'주 6일 · 본운동 + 서브 + 유산소',
+    brief:'2026.12.06에 확정한 주 6일 스케줄입니다. 월·목 상체, 화·금 하체+힙, 수·토 코어를 본운동으로 하고, 본운동이 끝나면 서브 15~20분과 유산소를 붙입니다. 일요일은 완전 휴식. 무게는 그날 컨디션에 맞춰 한 단계씩 조절하세요.',
     check:[],
     notePlaceholder:'오늘 컨디션, 통증 부위, 무게와 세트 수, 다음 주 조정할 것을 적어 두세요.',
     cap:'피지컬 퍼포먼스 · 컨디셔닝'
@@ -741,18 +778,30 @@ const PHRASES = [
    ko:'계약 관련해서 제가 준비할 게 있을까요?', when:'서류·절차 확인', stress:'CONtract'}
 ];
 
-const TRAIN = [
-  {id:'upper', name:'상체', items:['인클라인 덤벨 프레스','랫 풀다운','체스트 프레스 머신','시티드 케이블 로우','덤벨 숄더 프레스','덤벨 해머 컬']},
-  {id:'lower', name:'하체 + 힙', items:['힙 어브덕션 머신','원레그 레그프레스','힙 쓰러스트','덤벨 루마니안 데드리프트','레그 익스텐션 머신','불가리안 스플릿 스쿼트']},
-  {id:'cardio',name:'유산소', items:['존2 유산소 30분','인터벌 6 × 1분','이동할 때 걸음 수 확보']},
-  {id:'mob',   name:'모빌리티', items:['흉추 회전','고관절 가동성','발목·손목 풀기']}
+/* 주 6일 스케줄 (2026-12-06 유저 확정) — 본운동 / 서브 / 유산소 */
+const WEEK = [
+  {d:'월', key:'mon', focus:'상체',
+   main:{t:'상체 6종', s:'약 45~50분'}, sub:{t:'코어 15분', s:'플랭크·데드버그'}, cardio:{t:'5km 러닝', s:'존2 페이스'}},
+  {d:'화', key:'tue', focus:'하체',
+   main:{t:'하체+힙 6종', s:'약 50분'}, sub:{t:'코어 15분', s:'플랭크·데드버그'}, cardio:{t:'가벼운 25분', s:'경사 워킹·사이클'}},
+  {d:'수', key:'wed', focus:'코어',
+   main:{t:'코어 5종', s:'약 30~35분'}, sub:{t:'전신 20분', s:'케틀벨 5kg·맨몸'}, cardio:{t:'5km 러닝', s:'또는 등산'}},
+  {d:'목', key:'thu', focus:'상체',
+   main:{t:'상체 6종', s:'약 45~50분'}, sub:{t:'코어 15분', s:'플랭크·데드버그'}, cardio:{t:'5km 러닝', s:'존2 페이스'}},
+  {d:'금', key:'fri', focus:'하체',
+   main:{t:'하체+힙 6종', s:'약 50분'}, sub:{t:'코어 15분', s:'플랭크·데드버그'}, cardio:{t:'가벼운 25분', s:'경사 워킹·사이클'}},
+  {d:'토', key:'sat', focus:'코어',
+   main:{t:'코어 5종', s:'약 30~35분'}, sub:{t:'전신 20분', s:'케틀벨 5kg·맨몸'}, cardio:{t:'등산', s:'또는 5km 러닝'}},
+  {d:'일', key:'sun', focus:'휴식', rest:true}
 ];
-const DAYS = ['월','화','수','목','금','토','일'];
+const WEEK_SLOTS = ['main', 'sub', 'cardio'];
+const WEEK_KEYS = WEEK.filter(w => !w.rest).reduce((a, w) => a.concat(WEEK_SLOTS.map(k => w.key + '-' + k)), []);
+const WEEK_TOTAL = WEEK_KEYS.length; /* 18 */
 
-/* 2026-12-05 확정 상체 · 2026-12-06 확정 하체+힙 고정 루틴 */
+/* 2026-12-05 확정 상체 · 2026-12-06 확정 하체+힙·코어 고정 루틴 */
 const ROUTINES = [
   {
-    id:'upper', emoji:'💪', name:'상체', parts:'등 · 가슴 · 어깨 · 이두',
+    id:'upper', emoji:'💪', name:'상체', days:'월 · 목', parts:'등 · 가슴 · 어깨 · 이두',
     meta:'2026.12.05 기준 · 약 45~50분',
     goal:'체스트 프레스 40kg 12개 채우기 · 시티드 로우 전 세트 40kg 도전',
     moves:[
@@ -765,7 +814,7 @@ const ROUTINES = [
     ]
   },
   {
-    id:'lower', emoji:'🦵', name:'하체 + 힙', parts:'골프 · 허리 보호 버전',
+    id:'lower', emoji:'🦵', name:'하체 + 힙', days:'화 · 금', parts:'골프 · 허리 보호 버전',
     meta:'2026.12.06 실제 수행 · 약 50분',
     goal:'덤벨 루마니안 데드리프트 전 세트 14회 채우기 · 힙 쓰러스트 35kg 도전',
     moves:[
@@ -776,11 +825,42 @@ const ROUTINES = [
       {n:'레그 익스텐션 머신', v:'32kg × 15회 × 3세트', memo:'앞벅지 고립 마무리 · 허리 부담 없음'},
       {n:'불가리안 스플릿 스쿼트', v:'한 손 8kg × 12회 × 3세트', memo:'양발 각각 · 상체 살짝 숙이면 엉덩이 자극'}
     ]
+  },
+  {
+    id:'core', emoji:'🎯', name:'코어', days:'수 · 토', parts:'회전 · 안정화 · 허리 보호',
+    meta:'2026.12.06 기준 · 약 30~35분',
+    moves:[
+      {n:'케이블 팔로프 프레스', v:'좌우 12회 × 3세트', memo:'10~15kg · 갈비뼈 아래 고정하고 몸통만 회전 없이 버티기'},
+      {n:'데드버그', v:'좌우 교차 16회 × 3세트', memo:'허리가 바닥에서 뜨지 않게'},
+      {n:'사이드 플랭크', v:'좌우 30초 × 3세트', memo:'무릎 대고 시작해도 좋아요'},
+      {n:'버드독', v:'좌우 교차 12회 × 3세트', memo:'반대 팔·다리를 길게 뻗고 골반 흔들리지 않게'},
+      {n:'케이블 우드찹', v:'좌우 12회 × 3세트', memo:'5~10kg · 골프 회전 코어'}
+    ]
+  }
+];
+
+/* 서브 운동 (본운동 후 15~20분) */
+const SUBS = [
+  {
+    id:'coresub', emoji:'🧱', name:'코어 서브', days:'월 · 화 · 목 · 금', meta:'본운동 후 15분', round:'× 2~3세트',
+    note:'짧게 끝내는 게 목적이에요. 허리가 먼저 불편하면 세트를 줄이세요.',
+    moves:[{n:'플랭크', v:'45초'}, {n:'데드버그', v:'좌우 교차 16회'}]
+  },
+  {
+    id:'fullsub', emoji:'🔔', name:'전신 서브', days:'수 · 토', meta:'본운동 후 20분 · 케틀벨 5kg + 맨몸', round:'× 3세트',
+    note:'5kg이 가벼우면 내려가는 동작을 3초 세며 버티기. 횟수는 10~15회 사이에서 컨디션에 맞춰요.',
+    moves:[{n:'케틀벨 스윙'}, {n:'고블릿 스쿼트'}, {n:'푸시업'}, {n:'플랭크 케틀벨 풀스루'}]
   }
 ];
 
 /* ---------- helpers ---------- */
 const el = (sel, root = document) => root.querySelector(sel);
+/* 서울 기준 오늘 요일 (0=월 … 6=일) */
+function kstWeekIndex(){
+  const s = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Seoul', weekday:'short'}).format(new Date());
+  const i = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(s);
+  return i < 0 ? 0 : i;
+}
 const checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="#241a12" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
 
 function toast(msg){
@@ -822,8 +902,7 @@ function stats(roomId){
   const room = byId(roomId);
   if (room.id === 'training'){
     const w = store.get('training.week', {});
-    const done = TRAIN.reduce((n, c) => n + Array.from({length:7}, (_, i) => w[c.id + '-' + i] ? 1 : 0).reduce((a, b) => a + b, 0), 0);
-    return {done, total: TRAIN.length * 7};
+    return {done: WEEK_KEYS.filter(k => w && w[k]).length, total: WEEK_TOTAL};
   }
   const s = checkState(roomId);
   return {done: s.filter(Boolean).length, total: room.check.length};
@@ -978,7 +1057,7 @@ function panelsFor(r){
     const routines = ROUTINES.map(rt => `
       <div class="routine">
         <div class="routine-head">
-          <div><b>${rt.emoji} ${rt.name}</b><span class="parts">${rt.parts}</span></div>
+          <div><b>${rt.emoji} ${rt.name}</b><span class="dbadge">${rt.days}</span><span class="parts">${rt.parts}</span></div>
           <span class="meta">${rt.meta}</span>
         </div>
         <ol class="routine-list">${rt.moves.map((m, i) => `
@@ -989,23 +1068,56 @@ function panelsFor(r){
           </li>`).join('')}</ol>
         ${rt.goal ? `<p class="routine-goal"><b>다음 목표</b>${rt.goal}</p>` : ''}
       </div>`).join('');
-    const week = TRAIN.map(c => `
-      <div class="cat" data-cat="${c.id}">
-        <div class="cat-head"><b>${c.name}</b><span data-catcount="${c.id}">0 / 7</span></div>
-        <div class="days">${DAYS.map((d, i) => `<button class="day" type="button" data-day="${c.id}" data-i="${i}" aria-label="${c.name} ${d}요일">${d}</button>`).join('')}</div>
-        <ul>${c.items.map(t => `<li>${t}</li>`).join('')}</ul>
+
+    const subs = SUBS.map(s => `
+      <div class="routine">
+        <div class="routine-head">
+          <div><b>${s.emoji} ${s.name}</b><span class="dbadge">${s.days}</span></div>
+          <span class="meta">${s.meta}</span>
+        </div>
+        <div class="sub-moves">${s.moves.map(m => `<span class="sub-move"><b>${m.n}</b>${m.v ? `<i>${m.v}</i>` : ''}</span>`).join('')}</div>
+        <p class="routine-goal"><b>${s.round}</b>${s.note}</p>
       </div>`).join('');
+
+    const todayIdx = kstWeekIndex();
+    const week = WEEK.map((w, wi) => {
+      const dayCell = `<div class="sched-day${wi === todayIdx ? ' is-today' : ''}"><b>${w.d}</b><small>${w.focus}</small></div>`;
+      if (w.rest){
+        return `<div class="sched-row">
+          ${dayCell}
+          <div class="sched-rest"><b>완전 휴식</b> · 스트레칭과 회복에 쓰는 날</div>
+        </div>`;
+      }
+      return `<div class="sched-row">
+        ${dayCell}
+        ${WEEK_SLOTS.map(k => `
+          <button class="sched-cell" type="button" data-wk="${w.key}-${k}" aria-pressed="false" aria-label="${w.d}요일 ${k === 'main' ? '본운동' : k === 'sub' ? '서브운동' : '유산소'} ${w[k].t}">
+            <span class="t"><i class="dot" aria-hidden="true">✓</i>${w[k].t}</span>
+            <span class="s">${w[k].s}</span>
+          </button>`).join('')}
+      </div>`;
+    }).join('');
+
     return head + `
       <div class="panel">
-        <h2>고정 루틴</h2>
-        <p class="sub">상체는 매주, 하체+힙은 주 1~2회. 무게와 세트는 그날 컨디션에 맞춰 조절하세요.</p>
+        <h2>주 6일 스케줄</h2>
+        <p class="sub">본운동 → 서브 → 유산소 순서. 칸을 누르면 이번 주 완료로 기록돼요.</p>
+        <div class="sched">
+          <div class="sched-head"><span>요일</span><span>본운동</span><span>서브</span><span>유산소</span></div>
+          ${week}
+        </div>
+        ${progressHTML(r.id)}
+        <p class="note"><b>참고</b> · TPI Korea 레벨 1~3 세미나와 액티브 회원 이력이 있어요. 스윙 교정과 함께 보면 하체·힙 루틴을 골프 동작에 맞춰 조정하기 쉽습니다.</p>
+      </div>
+      <div class="panel">
+        <h2>본운동 고정 루틴</h2>
+        <p class="sub">상체·하체+힙은 실제 수행 무게 그대로, 코어는 회전·안정화 중심. 무게와 세트는 그날 컨디션에 맞춰 한 단계씩 조절하세요.</p>
         ${routines}
       </div>
       <div class="panel">
-        <h2>이번 주 트레이닝</h2>
-        <p class="sub">한 칸씩 눌러 이번 주 기록을 채우세요. 월요일이 시작이에요.</p>
-        <div class="week">${week}</div>
-        <p class="note"><b>참고</b> · TPI Korea 레벨 1~3 세미나와 액티브 회원 이력이 있어요. 스윙 교정과 함께 보면 하체·힙 루틴을 골프 동작에 맞춰 조정하기 쉽습니다.</p>
+        <h2>서브 루틴</h2>
+        <p class="sub">본운동이 끝나면 15~20분. 길게 끌지 말고 자세부터 챙기세요.</p>
+        ${subs}
       </div>` + notePanel;
   }
 
@@ -1408,14 +1520,10 @@ function hydrateCounters(){
 }
 function hydrateWeek(){
   const w = store.get('training.week', {});
-  document.querySelectorAll('[data-day]').forEach(b => {
-    const k = b.dataset.day + '-' + b.dataset.i;
-    b.classList.toggle('on', !!w[k]);
-  });
-  TRAIN.forEach(c => {
-    let n = 0;
-    for (let i = 0; i < 7; i++) if (w[c.id + '-' + i]) n++;
-    document.querySelectorAll(`[data-catcount="${c.id}"]`).forEach(s => s.textContent = n + ' / 7');
+  document.querySelectorAll('[data-wk]').forEach(b => {
+    const on = !!(w && w[b.dataset.wk]);
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
 }
 
@@ -1443,14 +1551,15 @@ document.addEventListener('click', e => {
     return;
   }
 
-  const day = e.target.closest('[data-day]');
+  const day = e.target.closest('[data-wk]');
   if (day){
     const w = store.get('training.week', {});
-    const k = day.dataset.day + '-' + day.dataset.i;
+    const k = day.dataset.wk;
     w[k] = !w[k];
     store.set('training.week', w);
-    day.classList.toggle('on', !!w[k]);
     hydrateWeek();
+    refreshProgress('training');
+    if (WEEK_KEYS.every(x => w[x])) toast('이번 주 6일 할당량 완주! 🎉');
     return;
   }
 
