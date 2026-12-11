@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>골BTI</title>
+<style>
+  :root{
+    --bg:#F4FBF7;
+    --bg-grad:linear-gradient(180deg,#E8F8F0 0%,#F7FCFA 42%,#FFFFFF 100%);
+    --card:#FFFFFF;
+    --ink:#142820;
+    --ink-soft:#567065;
+    --green:#10B981;
+    --green-deep:#059669;
+    --green-soft:#E6F9F1;
+    --sky:#E0F2FE;
+    --sky-ink:#0369A1;
+    --sun:#F59E0B;
+    --sun-soft:#FEF3C7;
+    --line:#DCECE3;
+    --shadow:0 12px 28px rgba(16,185,129,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0F1A15;
+      --bg-grad:linear-gradient(180deg,#12241C 0%,#0F1A15 100%);
+      --card:#16261F;
+      --ink:#ECFDF5;
+      --ink-soft:#96B5A7;
+      --green:#34D399;
+      --green-deep:#10B981;
+      --green-soft:#193529;
+      --sky:#162D3D;
+      --sky-ink:#7DD3FC;
+      --sun:#FBBF24;
+      --sun-soft:#332813;
+      --line:#253D31;
+      --shadow:0 12px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;min-height:100%}
+  body{
+    background:var(--bg);
+    background-image:var(--bg-grad);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:640px;margin:0 auto;
+    padding:20px 18px calc(40px + env(safe-area-inset-bottom));
+  }
+  .hero{
+    background:linear-gradient(135deg,#10B981 0%,#059669 55%,#0EA5E9 100%);
+    color:#FFFFFF;
+    border-radius:22px;
+    padding:22px 20px;
+    margin-bottom:18px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 14px 30px rgba(16,185,129,.22);
+  }
+  .hero::after{
+    content:"";position:absolute;right:-26px;top:-26px;width:130px;height:130px;
+    border-radius:50%;background:rgba(255,255,255,.16);
+  }
+  .brand{
+    font-family:"Barlow Condensed",sans-serif;
+    letter-spacing:.2em;font-size:12px;font-weight:700;
+    color:rgba(255,255,255,.92);
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .brand .dot{width:7px;height:7px;border-radius:50%;background:#FDE047;display:inline-block}
+  h1{font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400;font-size:30px;margin:6px 0 4px;letter-spacing:-.01em}
+  h2{font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400;font-size:21px;margin:0 0 6px}
+  .hero .sub{color:rgba(255,255,255,.92);font-size:14px;margin:0;max-width:440px}
+  .sub{color:var(--ink-soft);font-size:14px;margin:0 0 18px}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:18px;box-shadow:var(--shadow);margin-bottom:14px;
+  }
+  .pick{
+    display:block;width:100%;text-align:left;cursor:pointer;
+    background:var(--card);border:1.5px solid var(--line);border-radius:20px;
+    padding:18px;margin:0 0 12px;color:var(--ink);font:inherit;
+    box-shadow:var(--shadow);transition:transform .1s ease,border-color .15s ease;
+  }
+  .pick:active{transform:scale(.985);border-color:var(--green)}
+  .pick .t{font-family:Jua,sans-serif;font-size:20px;display:block;margin-bottom:4px}
+  .pick .d{font-size:13.5px;color:var(--ink-soft);display:block}
+  .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  .pill{
+    font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;
+    background:var(--green-soft);color:var(--green-deep);
+  }
+  .pill.sky{background:var(--sky);color:var(--sky-ink)}
+  .pill.sun{background:var(--sun-soft);color:#B45309}
+
+  .topBar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .topBrand{font-family:"Barlow Condensed",sans-serif;letter-spacing:.18em;font-size:12px;font-weight:700;color:var(--green-deep)}
+  .qnum{font-family:"Barlow Condensed",sans-serif;font-size:15px;letter-spacing:.1em;color:var(--green-deep);font-weight:700}
+  .bar{height:7px;background:var(--green-soft);border-radius:99px;overflow:hidden;margin:0 0 20px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#10B981,#0EA5E9);border-radius:99px;transition:width .25s ease}
+
+  .q{font-size:21px;line-height:1.45;font-weight:700;margin:4px 0 18px;letter-spacing:-.01em}
+  .versus{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  @media (max-width:420px){.versus{grid-template-columns:1fr}}
+  .vSide{
+    background:var(--card);border:1.5px solid var(--line);border-radius:16px;
+    padding:14px;box-shadow:var(--shadow);
+  }
+  .vSide .vTag{
+    display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;
+    margin-bottom:6px;
+  }
+  .vSide.a .vTag{background:var(--green-soft);color:var(--green-deep)}
+  .vSide.b .vTag{background:var(--sky);color:var(--sky-ink)}
+  .vSide b{display:block;font-size:15.5px;line-height:1.4;margin-bottom:3px}
+  .vSide span{display:block;font-size:12.5px;color:var(--ink-soft)}
+
+  .scaleWrap{margin-top:6px}
+  .scaleHint{font-size:12.5px;color:var(--ink-soft);text-align:center;margin:0 0 10px}
+  .scaleBtns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .sBtn{
+    cursor:pointer;font:inherit;border-radius:14px;padding:13px 6px;
+    border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    text-align:center;transition:transform .08s ease,border-color .15s ease,background .15s ease;
+    box-shadow:var(--shadow);
+  }
+  .sBtn:active{transform:scale(.96)}
+  .sBtn strong{display:block;font-size:13.5px;margin-bottom:2px}
+  .sBtn small{display:block;font-size:11px;color:var(--ink-soft)}
+  .sBtn.a2{border-color:var(--green);background:var(--green-soft)}
+  .sBtn.b2{border-color:#0EA5E9;background:var(--sky)}
+
+  .ghost{
+    background:none;border:none;color:var(--ink-soft);font:inherit;font-size:14px;
+    padding:14px 4px 4px;cursor:pointer;display:inline-block;
+  }
+
+  /* 포스터형 요약 카드 */
+  .poster{
+    border-radius:24px;
+    overflow:hidden;
+    border:1.5px solid #BFEAD7;
+    background:#FFFFFF;
+    color:#142820;
+    box-shadow:0 16px 36px rgba(16,185,129,.16);
+    margin-bottom:12px;
+  }
+  .posterTop{
+    background:linear-gradient(135deg,#059669 0%,#10B981 52%,#0EA5E9 100%);
+    color:#FFFFFF;
+    padding:20px 18px 18px;
+    position:relative;
+  }
+  .posterTop::after{
+    content:"";position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;
+    border-radius:50%;background:rgba(255,255,255,.12);
+  }
+  .posterHead{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font-family:"Barlow Condensed",sans-serif;font-size:12px;letter-spacing:.18em;font-weight:700;
+    color:rgba(255,255,255,.92);
+  }
+  .posterEmoji{
+    font-size:44px;line-height:1;margin:10px 0 4px;display:block;
+  }
+  .posterTitle{
+    font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-size:28px;font-weight:400;
+    margin:0 0 8px;line-height:1.25;
+  }
+  .posterTag{font-size:13.8px;color:rgba(255,255,255,.94);margin:0 0 12px;line-height:1.45}
+  .code{display:flex;gap:7px;margin:0}
+  .code div{
+    flex:1;text-align:center;border-radius:13px;
+    padding:8px 4px 6px;background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.32);color:#FFFFFF;
+  }
+  .code div b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:700;letter-spacing:.04em;line-height:1.1}
+  .code div span{display:block;font-size:11px;font-weight:600;margin-top:2px;color:rgba(255,255,255,.94)}
+
+  .posterBody{padding:16px 18px 18px;background:#FFFFFF;color:#142820}
+  .posterSting{
+    background:#FEF3C7;border:1.5px dashed #F59E0B;border-radius:14px;
+    padding:11px 13px;margin-bottom:14px;
+  }
+  .posterSting .sk{font-size:11px;font-weight:800;color:#B45309;letter-spacing:.05em;margin-bottom:2px}
+  .posterSting .sv{font-size:14.5px;font-weight:700;color:#142820;line-height:1.4}
+
+  .miniBars{display:grid;gap:8px;margin-bottom:14px}
+  .miniBarRow{font-size:12px}
+  .miniBarTop{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px}
+  .miniBarTop .l{color:#059669}
+  .miniBarTop .r{color:#0369A1}
+  .miniTrack{height:8px;border-radius:99px;background:#E0F2FE;overflow:hidden}
+  .miniFill{height:100%;border-radius:99px;background:linear-gradient(90deg,#10B981,#34D399)}
+
+  .posterGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media (max-width:400px){.posterGrid{grid-template-columns:1fr}}
+  .pCell{background:#F4FBF7;border:1px solid #DCECE3;border-radius:12px;padding:10px 11px}
+  .pCell.bad{background:#FFF7ED;border-color:#FED7AA}
+  .pCell b{display:block;font-size:11px;color:#059669;margin-bottom:2px}
+  .pCell.bad b{color:#C2410C}
+  .pCell span{display:block;font-size:12.5px;line-height:1.4;color:#142820}
+
+  .posterFoot{
+    margin-top:12px;padding-top:10px;border-top:1px dashed #DCECE3;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font-size:11.5px;color:#567065;
+  }
+
+  /* 공유 액션 바 */
+  .shareBar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .shareBtn{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    border:none;border-radius:14px;padding:13px 10px;font:inherit;font-size:14px;font-weight:700;
+    cursor:pointer;transition:transform .08s ease;
+  }
+  .shareBtn:active{transform:scale(.97)}
+  .shareBtn.img{background:var(--green);color:#FFFFFF;box-shadow:var(--shadow)}
+  .shareBtn.copy{background:var(--card);color:var(--green-deep);border:1.5px solid var(--green);box-shadow:var(--shadow)}
+
+  .copyBox{
+    background:var(--card);border:1.5px solid var(--green);border-radius:16px;
+    padding:14px;margin-bottom:14px;display:none;
+  }
+  .copyBox.open{display:block}
+  .copyBoxTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12.5px;font-weight:700;color:var(--green-deep)}
+  .copyText{
+    background:var(--bg);border:1px solid var(--line);border-radius:12px;
+    padding:12px;font-size:13.5px;line-height:1.55;white-space:pre-wrap;
+    word-break:break-word;user-select:text;-webkit-user-select:text;color:var(--ink);
+  }
+  .linkBox{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:12px 14px;margin-bottom:14px;font-size:12.5px;color:var(--ink-soft);
+  }
+  .linkRow{display:flex;gap:6px;margin-top:8px}
+  .linkInput{
+    flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;
+    padding:8px 10px;font:inherit;font-size:12.5px;background:var(--bg);color:var(--ink);
+  }
+  .linkSave{
+    border:none;border-radius:10px;padding:0 12px;font:inherit;font-size:12.5px;font-weight:700;
+    background:var(--green-deep);color:#FFF;cursor:pointer;white-space:nowrap;
+  }
+
+  .specList{display:grid;gap:12px}
+  .specItem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow)}
+  .specTop{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;margin-bottom:7px}
+  .specTop .left{color:var(--green-deep)}
+  .specTop .right{color:var(--sky-ink)}
+  .specBar{height:10px;border-radius:99px;background:var(--sky);overflow:hidden;position:relative}
+  .specFill{height:100%;background:linear-gradient(90deg,#10B981,#34D399);border-radius:99px}
+  .specDesc{font-size:12.5px;color:var(--ink-soft);margin:7px 0 0;line-height:1.45}
+
+  .sec{margin-top:16px}
+  .sec h3{
+    font-family:"Barlow Condensed",sans-serif;font-size:12.5px;letter-spacing:.14em;
+    color:var(--green-deep);font-weight:700;margin:0 0 8px;text-transform:uppercase;
+  }
+  .rows{margin:0;padding:0;list-style:none}
+  .rows li{position:relative;padding-left:16px;margin:0 0 6px;font-size:14px}
+  .rows li:before{content:"•";position:absolute;left:3px;top:0;color:var(--green);font-weight:700}
+  .two{display:grid;grid-template-columns:1fr;gap:10px}
+  @media (min-width:520px){.two{grid-template-columns:1fr 1fr}}
+  .kv{background:var(--green-soft);border-radius:16px;padding:13px 14px}
+  .kv.sky{background:var(--sky)}
+  .kv.sun{background:var(--sun-soft)}
+  .kv .k{font-size:11.5px;letter-spacing:.08em;color:var(--green-deep);font-weight:700}
+  .kv.sky .k{color:var(--sky-ink)}
+  .kv.sun .k{color:#B45309}
+  .kv .v{font-size:14px;margin-top:3px;line-height:1.45}
+
+  .coachBox{
+    background:linear-gradient(135deg,var(--green-soft),var(--sky));
+    border:1.5px solid var(--line);border-radius:18px;padding:15px;margin-top:14px;
+  }
+  .coachGrid{display:grid;gap:10px;margin-top:8px}
+  .coachRow{background:var(--card);border-radius:12px;padding:11px 13px}
+  .coachRow b{display:block;font-size:12.5px;color:var(--green-deep);margin-bottom:2px}
+  .coachRow span{display:block;font-size:13.8px;line-height:1.45}
+
+  .saveRow{display:flex;gap:8px;margin-top:10px}
+  .saveInput{
+    flex:1;min-width:0;border:1.5px solid var(--line);border-radius:12px;
+    padding:11px 12px;font:inherit;font-size:14px;background:var(--card);color:var(--ink);
+  }
+  .saveBtn{
+    border:none;border-radius:12px;padding:0 16px;font:inherit;font-size:14px;font-weight:700;
+    background:var(--green);color:#FFF;cursor:pointer;white-space:nowrap;
+  }
+  .histItem{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 12px;border:1px solid var(--line);border-radius:13px;margin-top:8px;
+    background:var(--card);cursor:pointer;
+  }
+  .histItem .l b{font-size:14.5px;display:block}
+  .histItem .l span{font-size:12px;color:var(--ink-soft)}
+  .histDel{border:none;background:none;color:var(--ink-soft);font-size:13px;cursor:pointer;padding:4px 8px}
+
+  .btn{
+    display:block;width:100%;text-align:center;font:inherit;font-size:15.5px;font-weight:700;
+    background:var(--green);color:#FFFFFF;border:none;border-radius:14px;
+    padding:14px;margin-top:10px;cursor:pointer;
+  }
+  .btn:active{opacity:.9}
+  .btn.line{background:var(--card);color:var(--green-deep);border:1.5px solid var(--green)}
+  .combo{display:flex;align-items:center;gap:10px;justify-content:center;margin:6px 0 10px}
+  .combo .c{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:700;color:var(--green-deep)}
+  .combo .x{color:var(--sun);font-size:18px}
+  .foot{font-size:12px;color:var(--ink-soft);text-align:center;margin-top:20px;line-height:1.6}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));
+    transform:translateX(-50%) translateY(16px);
+    background:#142820;color:#FFFFFF;padding:10px 16px;border-radius:999px;
+    font-size:13px;font-weight:600;opacity:0;pointer-events:none;
+    transition:opacity .2s ease,transform .2s ease;z-index:999;white-space:nowrap;
+    box-shadow:0 8px 20px rgba(0,0,0,.22);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var GOLF_TYPES = {
+  AJET:{name:"1타에 목숨 건 승부사",emoji:"🎯",
+    sting:'"오늘 얼마 걸까?"로 첫인사를 함',
+    tag:"계획대로 코스를 깎고, 옆 사람과 겨루며, 숫자로 확인하는 승부사",
+    like:"넓은 페어웨이에 짧은 파5, 그린이 빠른 코스. 계산이 먹히는 곳에서 강해요.",
+    hard:"좁고 바람 많은 코스, 깊은 러프와 OB 압박. 숫자로 풀 수 없는 곳에서 흔들려요.",
+    care:["한 타 잃으면 숫자에 집착해 그 홀을 통째로 버려요","동반자와 겨루다 파4에서도 무리한 도전을 해요","계획이 틀어졌을 때 즉흥 대응이 늦어요"],
+    fix:["티샷 전 같은 호흡 한 번, 한 홀 리셋 루틴을 정하세요","도전은 파5에서만, 파4는 페어웨이 우선으로","플랜 B를 카드에 한 줄 미리 적어 두세요"],
+    fit:"차분히 자기 플레이를 하는 그린 위의 체스 마스터(SJIT)와 잘 맞아요.",
+    worst:"🌿 필드의 도인(SPIF) — \"지금 몇 타예요?\" / \"아 그냥 하늘 좀 봐요, 좋네\"",
+    coach:"목표 타수를 함께 정하고 홀별 공략표를 만들어 주면 몰입이 확 올라가요.",
+    talk:"'지금 탄도랑 스핀량 보니까 5야드만 줄이면 딱 들어가요'처럼 정확한 숫자로 칭찬하세요.",
+    signal:"표정이 굳고 스코어카드를 계속 다시 계산하면 멘탈이 흔들린 신호예요.",
+    gap:"연습장에서는 완벽한데 필드에서 한 타 잃으면 갑자기 스윙 템포가 빨라져요.",
+    opener:"'이번 시즌에 꼭 깨고 싶은 목표 스코어가 몇 타예요?'"},
+  AJEF:{name:"1번 홀 계획, 2번 홀 파티",emoji:"🎉",
+    sting:"공략표 짜 와 놓고 1번 홀 티샷 전에 이미 까먹음",
+    tag:"계획은 세우지만 결국 분위기와 감으로 한 방을 노리는 타입",
+    like:"경치 좋고 그린이 큰 코스, 함께 치면 신나는 파5.",
+    hard:"조용하고 긴장감 도는 챔피언십 코스. 기세를 못 타면 답답해져요.",
+    care:["흥이 오르면 위험한 핀까지 노려요","동반자 기분에 성적이 같이 흔들려요","계획을 세워도 첫 홀에서 무너져요"],
+    fix:["'재미있는 샷' 하나만 정해 두고 나머지는 안전하게","시작 3홀은 무조건 페어웨이","샷 전 3초 호흡으로 텐션 낮추기"],
+    fit:"리듬을 맞춰 주는 힐링 라운더(SPEF)와 잘 맞아요.",
+    worst:"🗡️ 말없는 칼잡이(AJIT) — \"방금 굿샷!!\" 했는데 묵묵히 채만 닦고 감",
+    coach:"연습을 놀이처럼 설계해 주세요. 미션 3개를 게임처럼 주면 집중이 오래가요.",
+    talk:"'방금 그 샷 소리 진짜 좋았어요!'처럼 에너지와 리액션을 크게 주면 바로 살아나요.",
+    signal:"말수가 갑자기 줄거나 농담을 멈추면 기세가 꺾였다는 뜻이에요.",
+    gap:"분위기 타면 프로처럼 치다가도, 한 번 꼬이면 급격히 무너지는 편이에요.",
+    opener:"'요즘 라운드 나가면 제일 기분 좋았던 샷이 뭐였어요?'"},
+  AJIT:{name:"말없는 칼잡이",emoji:"🗡️",
+    sting:'"괜찮아요" 해 놓고 다음 홀까지 그 샷 속으로 복기 중',
+    tag:"조용히 계획을 세우고, 혼자 숫자와 씨름하며 벼리는 타입",
+    like:"사람 적은 이른 티타임, 난이도 있는 코스.",
+    hard:"시끄럽고 느린 진행, 잡담이 많은 조.",
+    care:["혼자 삭이면 실수가 오래 남아요","비교하지 않아도 스스로를 압박해요","도전하다 크게 잃고 만회하려 들어요"],
+    fix:["9홀마다 짧게 메모해 감정을 비우세요","만회샷 금지, 한 홀은 무조건 안전하게","라운드 후 믿는 한 사람에게 결과를 말해 보세요"],
+    fit:"말수 적고 예의 있는 말없는 계산기(SPIT)와 편해요.",
+    worst:"📣 필드 위 MC(APET) — 어드레스 들어갔는데 옆에서 계속 말 검",
+    coach:"말로 길게 설명하기보다 영상·수치로 확인시켜 주면 훨씬 잘 받아들여요.",
+    talk:"'어제보다 임팩트 구질이 훨씬 일정해졌네요'처럼 차분한 사실 기반 피드백이 잘 먹혀요.",
+    signal:"한숨 없이 입을 꾹 다물고 혼자 빈 스윙만 반복하면 속으로 자책 중이에요.",
+    gap:"연습장 데이터는 좋은데, 코스에서 만회하려는 공격적 선택 때문에 타수를 잃어요.",
+    opener:"'연습할 때 제일 신경 쓰이는 수치나 구질이 있어요?'"},
+  AJIF:{name:"루틴 바꾸는 탐험가",emoji:"⛰️",
+    sting:"루틴은 꼭 지킴. 근데 그 루틴이 매달 바뀜",
+    tag:"자기 루틴은 단단한데, 감이 오면 과감하게 질러 보는 타입",
+    like:"자연 지형을 살린 코스, 혼자 조용히 돌 수 있는 곳.",
+    hard:"정형화된 인도어·스크린, 사람 많은 필드.",
+    care:["감이 안 오는 날 루틴을 자꾸 바꿔요","혼자라 결정을 검증할 사람이 없어요","좋은 날 기준으로 다음 라운드를 계획해요"],
+    fix:["루틴은 3개만 정해서 고정하세요","라운드 후 샷 3개만 기록하기","도전은 연습 라운드에서만"],
+    fit:"묵묵히 지켜봐 주는 3년째 같은 루틴(SJIF)과 잘 맞아요.",
+    worst:"🧮 걸어 다니는 야디지북(SJET) — 내 새 루틴에 자꾸 \"그건 원래\"로 훈수 둠",
+    coach:"루틴은 흔들지 말고, 도전 과제는 연습에서 따로 풀어 주세요.",
+    talk:"'지금 그 리듬 느낌 어때요? 좋았을 때 감각 그대로네요'처럼 감각을 짚어 주세요.",
+    signal:"어드레스 시간이 길어지거나 루틴을 두 번씩 끊고 다시 서면 감을 잃은 상태예요.",
+    gap:"잘 맞는 날은 믿기지 않는 샷이 나오는데, 안 맞는 날 기준점이 흔들려요.",
+    opener:"'본인만의 스윙 감이 딱 오는 순간이 언제예요?'"},
+  APET:{name:"필드 위 MC",emoji:"📣",
+    sting:"남 티샷 땐 조용히 하라더니 내 티샷 땐 말하면서 침",
+    tag:"그 자리에서 판을 읽고, 사람들과 부딪히며 숫자로 확인하는 타입",
+    like:"와이드한 코스, 동반자가 있고 템포가 빠른 라운드.",
+    hard:"느린 진행, 침묵이 흐르는 조.",
+    care:["즉흥 도전이 잦아 한 홀에서 다 잃어요","말하다 보면 샷 집중이 끊겨요","잘될수록 더 무리해요"],
+    fix:["티샷 전 10초는 입 다물기","파4에서는 드라이버 대신 우드","스코어 대신 '지킨 홀 수'를 세기"],
+    fit:"같이 텐션 올려 주는 필드 위 해설위원(SPET)과 잘 맞아요.",
+    worst:"🗡️ 말없는 칼잡이(AJIT) — 농담 던졌는데 \"…\" 정적만 돌아옴",
+    coach:"한 번에 하나만. 과제를 3개 주면 절반도 안 남아요.",
+    talk:"'오늘 이 홀은 무조건 파 세이브 미션 갑시다!'처럼 명쾌한 현장 목표가 좋아요.",
+    signal:"동반자 샷까지 다 분석하기 시작하면 자기 샷 리듬이 깨진 거예요.",
+    gap:"연습은 대충해도 필드 감각이 좋아서 버티다가, 후반 집중력 저하로 무너져요.",
+    opener:"'필드 나가면 공략 정할 때 제일 먼저 보는 게 뭐예요?'"},
+  APEF:{name:"일단 질러 호랑이",emoji:"🐅",
+    sting:"연습장은 안 가는데 라운드는 주 2회",
+    tag:"계산보다 본능, 혼자보다 같이, 위험할수록 신나는 타입",
+    like:"짧고 신나는 코스, 이벤트·동반 라운드.",
+    hard:"길고 지루한 챔피언십 코스, 비 오는 날.",
+    care:["흥에 취해 같은 실수를 반복해요","지는 걸 못 견뎌 감정이 샷에 묻어나요","연습은 안 하고 라운드만 나가요"],
+    fix:["라운드 전 3클럽 워밍업 루틴","내기는 작게만 걸기","한 달에 한 번, 연습장에서 한 가지만"],
+    fit:"분위기를 받아 주는 1번 홀 계획, 2번 홀 파티(AJEF)와 최고의 짝이에요.",
+    worst:"♟️ 그린 위의 체스 마스터(SJIT) — 질렀다 망하면 \"확률상 12%였어요\"라고 함",
+    coach:"기술보다 재미를 먼저. 잘된 샷을 크게 인정해 주면 다음 과제를 받아요.",
+    talk:"'와, 이 감각은 타고나셨네요! 딱 하나만 더 얹으면 엄청날 텐데' 식으로 접근하세요.",
+    signal:"오기가 생겨서 드라이버를 더 세게 휘두르기 시작하면 바로 끊어 줘야 해요.",
+    gap:"연습장에서는 집중을 오래 못 하는데, 실전 내기만 걸면 눈빛이 달라져요.",
+    opener:"'레슨 받으면서 제일 재밌게 느꼈던 순간이 언제예요?'"},
+  APIT:{name:"포커페이스 한방러",emoji:"🃏",
+    sting:"무표정으로 OB 내고 무표정으로 버디함",
+    tag:"혼자 조용히 감을 믿지만, 중요한 순간엔 과감하게 지르는 타입",
+    like:"한적한 코스, 혼자 도는 라운드.",
+    hard:"사람 많은 대회, 느린 조.",
+    care:["생각이 많아지면 스윙이 굳어요","감정을 안 꺼내 주변과 엇갈려요","무리한 도전 뒤 자책이 길어요"],
+    fix:["샷 전 한 문장 루틴 ('천천히, 왼쪽')","연습 라운드로 사람 분위기에 적응하기","실수는 그 홀에서 끝내기"],
+    fit:"존중해 주는 말없는 계산기(SPIT)와 편해요.",
+    worst:"🔍 필드 위 해설위원(SPET) — 조용히 치고 싶은데 샷마다 중계방송함",
+    coach:"감정을 말로 확인해 주세요. '지금 어떤 느낌이야?' 한 마디가 크게 작용해요.",
+    talk:"'조용히 다 계산하고 계셨네요, 방금 판단 엄청 좋았어요'처럼 속내를 알아주면 열려요.",
+    signal:"말을 안 해서 괜찮아 보이지만, 고개를 숙이고 시선이 바닥에 고정되면 멘탈 다운이에요.",
+    gap:"혼자 칠 땐 과감한데 남 시선이 신경 쓰이면 스윙이 작아질 수 있어요.",
+    opener:"'샷 들어가기 직전에 머릿속으로 딱 하나만 떠올린다면 뭐예요?'"},
+  APIF:{name:"바람의 방랑자",emoji:"🌪️",
+    sting:"티타임 10분 전 도착, 장갑은 카트에서 낌",
+    tag:"그날 바람과 기분이 이끄는 대로, 혼자 자연 속에서 치는 타입",
+    like:"바람 부는 링크스, 자연 지형 코스.",
+    hard:"실내·정형화된 코스, 계획을 요구하는 대회.",
+    care:["컨디션 따라 스코어 편차가 커요","준비 없이 나가 첫 홀에서 무너져요","위험한 핀에 자꾸 가요"],
+    fix:["출발 전 3가지만 정하기 (클럽·목표·안전지대)","첫 홀은 무조건 그린 중앙","라운드 후 한 줄 기록"],
+    fit:"안정적으로 받아 주는 필드의 도인(SPIF)과 잘 맞아요.",
+    worst:"🧮 걸어 다니는 야디지북(SJET) — \"몇 야드 남았어요?\" / \"음… 느낌상 가까워요\"",
+    coach:"과제를 하나로 줄여 주세요. 두 개부터는 어느 것도 안 남아요.",
+    talk:"'이론보다 몸이 먼저 기억하네요, 그 느낌 살려봅시다'가 가장 잘 통해요.",
+    signal:"스윙을 자꾸 중간에 바꾸고 이것저것 시험하기 시작하면 기준이 사라진 거예요.",
+    gap:"실내 트랙맨 숫자는 들쑥날쑥해도 야외 필드 감각은 훨씬 좋은 편이에요.",
+    opener:"'가장 편하고 기분 좋게 휘둘렀던 코스가 어디였어요?'"},
+  SJET:{name:"걸어 다니는 야디지북",emoji:"🧮",
+    sting:"물어보지도 않았는데 동반자 공략까지 짜 줌",
+    tag:"계획과 숫자로 코스를 관리하고, 함께할 때 더 정확해지는 타입",
+    like:"전략적인 코스, 동반자와 정보를 주고받는 라운드.",
+    hard:"즉흥적인 이벤트, 도박성 코스.",
+    care:["관리에 힘쓰다 재미를 잃어요","동반자에게 조언이 많아져요","계획대로 안 되면 예민해져요"],
+    fix:["한 홀은 '그냥 재미'로 정해 두기","조언은 물어볼 때만","계획은 3개만 남기고 버리기"],
+    fit:"배려심 많은 거절 못 하는 천사(SJEF)와 편안해요.",
+    worst:"🌪️ 바람의 방랑자(APIF) — \"몇 야드 남았어요?\" / \"음… 느낌상 가까워요\"",
+    coach:"홀별 계획을 함께 세우고, 지킨 것부터 칭찬해 주세요.",
+    talk:"'예상대로 딱 지켰네요, 계획성이 정말 좋으세요'처럼 운영 능력을 인정해 주세요.",
+    signal:"예상과 다른 바람이나 라이가 나왔을 때 당황하며 말이 많아지면 흔들린 거예요.",
+    gap:"안전하게 잘 치다가도 한 번도 모험을 안 해서 버디가 적어 답답해할 수 있어요.",
+    opener:"'라운드 전에 미리 야디지북이나 코스 레이아웃 찾아보시는 편이에요?'"},
+  SJEF:{name:"거절 못 하는 천사",emoji:"🌾",
+    sting:'내기 싫은데 "좋아요~" 하고 제일 많이 잃음',
+    tag:"사람 좋고 계획적이며, 분위기를 살피며 안정적으로 치는 타입",
+    like:"아늑한 코스, 편한 동반자와의 라운드.",
+    hard:"경쟁적인 조, 무뚝뚝한 대회 분위기.",
+    care:["남 눈치 보다 자기 샷을 놓쳐요","거절 못 해 무리한 내기를 해요","실수 후 미안해하며 위축돼요"],
+    fix:["'저는 이 정도로 할게요'를 먼저 말하기","내 루틴 30초는 혼자 쓰기","실수 후 스스로 칭찬 한마디"],
+    fit:"분위기를 밝혀 주는 걸어 다니는 야디지북(SJET)과 잘 맞아요.",
+    worst:"🎯 1타에 목숨 건 승부사(AJET) — 옆에서 1타마다 눈을 부릅뜨고 계산함",
+    coach:"지적보다 인정이 먼저. 자신감이 붙으면 숫자가 따라와요.",
+    talk:"'지금 너무 잘하고 계세요, 훨씬 부드러워졌어요!'처럼 따뜻한 격려가 최고예요.",
+    signal:"동반자 눈치를 보며 '죄송해요'를 연발하면 자기 페이스를 잃은 거예요.",
+    gap:"편한 사람과 칠 땐 안정적인데, 어색한 자리나 내기에선 실력 발휘가 반토막 나요.",
+    opener:"'어떤 분위기에서 칠 때 제일 공이 잘 맞으세요?'"},
+  SJIT:{name:"그린 위의 체스 마스터",emoji:"♟️",
+    sting:"퍼팅 라인 읽는 동안 뒤 팀이 티샷함",
+    tag:"조용히 데이터로 코스를 풀어내는, 혼자일 때 가장 강한 타입",
+    like:"난이도 있고 전략적인 코스, 이른 티타임.",
+    hard:"시끄럽고 느린 조, 즉흥 이벤트.",
+    care:["분석이 길어져 진행이 느려져요","동반자와 대화가 어색해져요","완벽하지 않으면 시작을 못 해요"],
+    fix:["샷 전 준비 시간 20초 제한","동반자에게 질문 하나씩","80% 준비로 시작하기"],
+    fit:"숫자를 같이 보는 1타에 목숨 건 승부사(AJET)와 잘 맞아요.",
+    worst:"🐅 일단 질러 호랑이(APEF) — 질렀다 망하면 \"확률상 12%였어요\"라고 함",
+    coach:"수치와 영상으로 피드백해 주세요. 말보다 근거가 잘 먹혀요.",
+    talk:"'임팩트 각도가 1.5도 줄어서 탄도가 잡혔어요'처럼 명확한 인과관계 설명이 최고예요.",
+    signal:"샷이 빗나가면 그 자리에서 원인을 끝없이 되짚느라 다음 홀까지 끌고 가요.",
+    gap:"연습장·스크린에선 교과서 같은데, 필드 변수 앞에서는 과감함이 부족해요.",
+    opener:"'스윙 교정할 때 원리를 이해해야 편하신가요, 느낌부터 잡는 게 편하신가요?'"},
+  SJIF:{name:"3년째 같은 루틴",emoji:"🕯️",
+    sting:"티 꽂는 위치까지 매번 똑같음. 다르면 그 홀 망함",
+    tag:"조용히 자기 루틴을 지키며 안정적으로 쌓아 가는 타입",
+    like:"한적하고 일정한 코스, 늘 같은 시간대의 라운드.",
+    hard:"갑자기 바뀌는 일정, 소란한 필드.",
+    care:["변화에 약해 첫 홀에서 흔들려요","감정을 말하지 않아 오해를 사요","안전만 추구해 성장이 느려요"],
+    fix:["바뀐 상황을 미리 시뮬레이션하기","라운드 후 한 사람에게 말하기","한 홀은 과감하게 쳐 보기"],
+    fit:"감각을 존중해 주는 루틴 바꾸는 탐험가(AJIF)와 편해요.",
+    worst:"🎉 1번 홀 계획, 2번 홀 파티(AJEF) — 2번 홀부터 흥 올라와서 카트가 들썩임",
+    coach:"루틴을 유지해 주고, 새 동작은 천천히 한 가지씩.",
+    talk:"'꾸준히 쌓아오신 게 지금 딱 나오고 있어요'처럼 성실함과 안정을 짚어 주세요.",
+    signal:"갑자기 티타임이 밀리거나 앞 조가 느리면 조용히 리듬이 무너져요.",
+    gap:"큰 기복 없이 꾸준하지만, 한 단계 점프하려면 안전지대를 살짝 넘어야 해요.",
+    opener:"'평소 연습하실 때 늘 꼭 하는 루틴이 있으세요?'"},
+  SPET:{name:"필드 위 해설위원",emoji:"🔍",
+    sting:"내 샷보다 남의 샷 분석이 더 정확함",
+    tag:"현장에서 읽고, 사람들과 나누고, 숫자로 확인하는 타입",
+    like:"정보가 많은 코스, 함께 공략을 이야기하는 라운드.",
+    hard:"조용하고 단조로운 코스.",
+    care:["설명하다 자기 플레이가 흐트러져요","남의 샷에 과하게 반응해요","계산에 기대 즉흥 대응이 약해요"],
+    fix:["내 샷 전엔 입 닫기","남의 샷엔 칭찬만","계획 없이 한 홀 쳐 보기"],
+    fit:"즉흥적으로 판을 읽는 필드 위 MC(APET)와 잘 맞아요.",
+    worst:"🃏 포커페이스 한방러(APIT) — 열심히 설명해 줬는데 \"네\" 한 글자로 끝남",
+    coach:"왜 그 샷을 골랐는지 먼저 물어보세요. 설명하게 하면 정리가 돼요.",
+    talk:"'그 상황 판단 진짜 예리하셨는데요!'처럼 코스 읽는 눈을 칭찬해 주세요.",
+    signal:"남에게 조언을 더 많이 하기 시작하면 본인 샷에 자신이 없어진 신호예요.",
+    gap:"머리로 아는 골프 지식은 엄청난데, 막상 내 몸에 적용할 때 과부하가 걸려요.",
+    opener:"'오늘 코스 보셨을 때 제일 까다로울 것 같은 포인트가 뭐예요?'"},
+  SPEF:{name:"힐링 라운더",emoji:"☕",
+    sting:'스코어 물어보면 "재밌었으면 됐지~"',
+    tag:"분위기 좋고 안정적이며, 함께할 때 가장 편안한 타입",
+    like:"편한 코스, 좋아하는 사람과의 라운드.",
+    hard:"경쟁·내기, 추운 날 이른 티타임.",
+    care:["편한 것만 좇아 목표가 없어요","남에게 맞추다 내 페이스를 잃어요","아쉬운 샷도 웃어넘겨 개선이 없어요"],
+    fix:["라운드마다 작은 목표 하나","시작 전 내 계획 1분","끝나고 샷 하나만 복기"],
+    fit:"흥을 맞춰 주는 1번 홀 계획, 2번 홀 파티(AJEF)와 즐거워요.",
+    worst:"🎯 1타에 목숨 건 승부사(AJET) — 사진 찍으려는데 \"빨리 치고 이동하죠\"",
+    coach:"편안한 분위기에서 작은 성공을 쌓게 해 주세요. 압박은 역효과예요.",
+    talk:"'너무 편하게 잘 치시는데, 요거 하나만 더해보면 어떨까요?'처럼 부드럽게 제안하세요.",
+    signal:"아쉬운 미스샷에도 '하하 괜찮아' 웃고 넘기지만 속으론 의욕이 빠지고 있을 수 있어요.",
+    gap:"즐겁게 치는 덴 최고인데, 실력을 확실히 줄이려면 작은 긴장감이 필요해요.",
+    opener:"'골프 치면서 제일 행복한 순간이 언제예요?'"},
+  SPIT:{name:"말없는 계산기",emoji:"🧊",
+    sting:"4시간 동안 말은 없는데, 정산은 제일 빠름",
+    tag:"말수 적고, 혼자 그 자리에서 계산하며 안정적으로 치는 타입",
+    like:"한적한 코스, 혼자 도는 라운드.",
+    hard:"붐비는 대회, 느린 진행.",
+    care:["속으로만 계산해 코치·동반자와 어긋나요","결정이 늦어 진행이 느려져요","감정을 모른 척 쌓아 둬요"],
+    fix:["결정 3초 규칙","라운드 중 한 번은 생각을 말로 꺼내기","끝나고 기록 한 줄"],
+    fit:"말이 통하는 말없는 칼잡이(AJIT)와 편해요.",
+    worst:"📣 필드 위 MC(APET) — 정산해야 되는데 자꾸 다음 술자리 얘기만 함",
+    coach:"질문으로 확인하세요. 침묵을 '이해했다'로 넘기지 마세요.",
+    talk:"'제가 설명한 부분 중에 본인 느낌과 다른 거 있으세요?'라고 꼭 되물어 주세요.",
+    signal:"질문에 '네'라고만 짧게 답하고 표정이 없으면 속으로 납득이 안 된 상태예요.",
+    gap:"스스로 분석하고 고치는 힘은 강한데, 잘못된 방향을 혼자 오래 팔 수 있어요.",
+    opener:"'방금 샷에서 본인 느낌상 뭐가 제일 걸렸어요?'"},
+  SPIF:{name:"필드의 도인",emoji:"🌿",
+    sting:'"아 오늘 좀 안 풀리네"를 1번 홀부터 함',
+    tag:"바람·기분·몸이 이끄는 대로, 혼자 자연 속에서 가장 편한 타입",
+    like:"자연 지형 코스, 한적한 시간.",
+    hard:"스크린·인도어, 빡빡한 대회 일정.",
+    care:["준비 없이 나가 무너져요","기록을 안 남겨 성장이 안 보여요","감정 기복이 스코어에 그대로 나와요"],
+    fix:["출발 전 3분 루틴 정하기","라운드 후 한 줄 기록","컨디션 나쁜 날은 목표를 '지키기'로"],
+    fit:"안정적으로 맞춰 주는 3년째 같은 루틴(SJIF)과 잘 맞아요.",
+    worst:"🎯 1타에 목숨 건 승부사(AJET) — \"지금 몇 타예요?\" / \"아 그냥 하늘 좀 봐요, 좋네\"",
+    coach:"몸의 느낌을 먼저 물어보세요. 감각 언어로 접근하면 잘 열려요.",
+    talk:"'오늘 몸 컨디션에 맞춰서 가볍게 리듬만 맞춰 가요'가 가장 편하게 먹혀요.",
+    signal:"기분이 처지거나 날씨가 안 좋으면 스윙 전체가 힘없이 늘어져요.",
+    gap:"이론·숫자로 조이면 오히려 굳고, 이미지나 리듬으로 말해주면 금방 살아나요.",
+    opener:"'오늘 공 치러 오셨을 때 몸 느낌은 어때요?'"}
+};
+
+var PARENT_TYPES = {
+  CRD:{name:"열혈 지휘자",emoji:"🔥",
+    tag:"결과를 향해 내가 앞장서 이끄는, 가장 열정적인 코치형 부모",
+    good:"추진력과 뒷바라지, 정보력이 최고예요. 아이가 기회를 놓치지 않게 해요.",
+    shadow:"아이가 스스로 판단할 기회를 잃고, 실수에 예민해져요.",
+    care:["라운드 중 샷마다 코멘트를 해요","연습을 통제해 아이가 주도권이 없어요","결과로 감정이 먼저 나와요"],
+    fix:["샷 후 30초는 침묵하기","'다음엔 뭘 해보고 싶어?'로 묻기","아이 말 3분, 조언 1분"],
+    match:"계획이 있으면 스스로 가는 그린 위의 체스 마스터(SJIT)와 잘 맞아요. 즉흥형 아이에겐 통제가 부담이에요.",
+    talk:"'어머니/아버지 열정 덕분에 아이가 여기까지 왔어요. 이제 실전 판단은 아이 몫으로 10%만 비워두면 더 큽니다.'"},
+  CRA:{name:"분석 파트너",emoji:"📊",
+    tag:"기록과 데이터는 챙기되, 결정은 아이에게 맡기는 코치형 부모",
+    good:"객관적인 피드백과 꾸준한 기록으로 성장을 도와요.",
+    shadow:"기록이 아이에겐 성적표처럼 압박으로 다가와요.",
+    care:["라운드 직후 바로 스코어를 분석해요","아이 몰래 기록을 비교해요","코치와 역할이 겹쳐요"],
+    fix:["기록은 코치에게 넘기고 부모는 안 보기","주 1회 15분만 같이 리뷰","먼저 '오늘 어땠어?' 묻기"],
+    match:"숫자형(T) 아이와 잘 맞아요. 감각형(F) 아이에겐 기록보다 장면을 물어보세요.",
+    talk:"'데이터 정리는 코치인 제가 챙길게요. 집에서는 오늘 제일 재밌었던 샷만 물어봐 주세요.'"},
+  CPD:{name:"과정 지휘자",emoji:"🧭",
+    tag:"제대로 된 길로 이끌며 기본기와 태도를 중시하는 부모",
+    good:"기본기·예절·꾸준함을 심어 줘요.",
+    shadow:"아이의 재미와 자기 동기가 약해질 수 있어요.",
+    care:["'그건 아니야'가 자주 나와요","아이 목표를 대신 정해요","과정을 중시한다면서 아이의 서운함은 넘겨요"],
+    fix:["아이가 하나 고르는 날 만들기","기술은 코치, 부모는 응원으로 나누기","아이 목표를 먼저 묻기"],
+    match:"루틴형(SJ) 아이와 잘 맞아요. 즉흥형 아이에겐 자유 시간이 꼭 필요해요.",
+    talk:"'태도랑 기본기 잡아주시는 건 최고예요. 가끔은 아이가 하고 싶은 연습도 하루쯤 맡겨보세요.'"},
+  CPA:{name:"동행 코치",emoji:"🤝",
+    tag:"함께 배우고 함께 성장하며 아이 편에 서는 부모",
+    good:"신뢰가 두터워 아이가 마음을 열어요.",
+    shadow:"경계가 흐려져 아이가 부모의 기대를 읽어요.",
+    care:["코치와 역할이 겹쳐요","아이 대신 결정해요","감정 이입이 과해져 라운드에 지쳐요"],
+    fix:["기술은 코치, 마음은 부모로 나누기","아이가 결정하게 두기","라운드 후 내 감정부터 정리하기"],
+    match:"자기 페이스가 있는(I) 아이와 편안해요. 함께형(E) 아이는 더 놀아 달라고 할 수 있어요.",
+    talk:"'아이가 부모님을 정말 편하게 믿고 있어요. 기술 피드백은 저한테 맡기시고 응원석에 계셔도 됩니다.'"},
+  SRD:{name:"성적표 응원단",emoji:"🎯",
+    tag:"뒤에서 응원하지만 결론은 내가 정리해 주는 부모",
+    good:"든든한 지원과 현실적인 조언이 강점이에요.",
+    shadow:"응원처럼 보이는 지적이 아이에겐 채점처럼 느껴져요.",
+    care:["결과가 나쁘면 표정이 먼저 굳어요","'엄마가 봤을 땐'으로 시작해요","아이 감정을 건너뛰고 정리해요"],
+    fix:["결론은 하루 뒤에","'네 생각은?' 먼저 묻기","표정 관리 3초"],
+    match:"결과에 강한(A) 아이와 잘 맞아요. 섬세한(F) 아이에겐 조용한 응원이 더 좋아요.",
+    talk:"'아이가 경기 끝난 날엔 평가보다 고생했다는 한 마디만 먼저 받으면 다음 날 스스로 복기해요.'"},
+  SRA:{name:"조용한 응원",emoji:"🌱",
+    tag:"물러서서 지켜보지만 성적은 마음속으로 신경 쓰는 부모",
+    good:"아이가 부담 없이 자기 플레이를 해요.",
+    shadow:"침묵이 압박으로 읽히거나, 방향 없이 흘러갈 수 있어요.",
+    care:["결과 얘기를 삼키다 표정으로 새어 나와요","관심 없어 보이기도 해요","조언이 필요할 때 말을 못 해요"],
+    fix:["아이가 먼저 말할 때까지 3분 기다리기","궁금한 걸 질문 하나만","칭찬은 결과 아닌 태도로"],
+    match:"숫자형(T) 아이에겐 질문이 큰 도움이 돼요. 즉흥형 아이엔 그대로도 좋아요.",
+    talk:"'조용히 믿고 기다려 주셔서 아이가 눈치를 덜 봐요. 가끔 노력한 부분을 말로 짚어주면 힘이 됩니다.'"},
+  SPD:{name:"길잡이 응원",emoji:"🗺️",
+    tag:"과정을 믿으면서도 필요한 순간 길을 짚어 주는 부모",
+    good:"균형 잡힌 응원과 조언이 강점이에요.",
+    shadow:"조언이 잦아지면 '과정'이 명분이 돼요.",
+    care:["조언이 지시로 변해요","아이 성장 속도에 조급해져요","코치와 지도가 겹쳐요"],
+    fix:["조언은 아이가 물을 때만","월 1회 성장 체크","내 역할을 '응원' 한 단어로 정리"],
+    match:"대부분의 아이와 무난하고, 특히 계획형(J) 아이와 잘 맞아요.",
+    talk:"'방향을 잘 잡아주시되, 아이가 먼저 물어볼 때 답해주시는 타이밍이 가장 좋습니다.'"},
+  SPA:{name:"느긋한 동반자",emoji:"🍃",
+    tag:"결과보다 즐거움, 아이가 원하는 속도로 함께하는 부모",
+    good:"스트레스 없는 환경에서 관계가 좋아요.",
+    shadow:"목표와 방향이 없어 동기가 약해질 수 있어요.",
+    care:["꾸준함이 없어 실력이 제자리예요","아이가 진짜 원하는 걸 못 물어봐요","대회 준비가 늘 부족해요"],
+    fix:["아이가 목표 하나를 세우게 질문하기","월 1회 가족 라운드","코치와 3개월 계획 한 장"],
+    match:"즉흥형(P) 아이와 편안해요. 계획형 아이엔 함께 계획표를 만들면 좋아요.",
+    talk:"'아이가 골프를 정말 좋아하게 만들어 주셨어요! 이제 3개월짜리 작은 목표 하나만 같이 정해보죠.'"}
+};
+
+var GQ = [
+ {axis:"AS",q:"파5 홀, 그린까지 220m. 앞에는 연못이 있어요.",a:{t:"우드로 2온 도전",d:"성공하면 이글 기회",l:"A"},b:{t:"레이업 후 100m 어프로치",d:"안전하게 버디 노림",l:"S"}},
+ {axis:"JP",q:"라운드 전날 밤, 무엇을 하나요?",a:{t:"코스 공략과 클럽별 거리를 정리",d:"노트에 적어 둠",l:"J"},b:{t:"몸만 풀고 푹 잔다",d:"내일 컨디션을 본다",l:"P"}},
+ {axis:"EI",q:"티오프 20분 전, 대기 중이에요.",a:{t:"옆 팀과 인사하고 이야기 나눈다",d:"분위기 먼저",l:"E"},b:{t:"혼자 퍼팅하며 루틴에 집중",d:"조용히 준비",l:"I"}},
+ {axis:"TF",q:"150m 남은 세컨드 샷.",a:{t:"레이저 거리와 바람을 보고 클럽 결정",d:"숫자로",l:"T"},b:{t:"눈으로 그림을 그리고 느낌으로",d:"감각으로",l:"F"}},
+
+ {axis:"AS",q:"티샷이 깊은 러프에 빠졌어요. 탈출은?",a:{t:"힘 있게 뽑아 멀리 보낸다",d:"한 번에 만회",l:"A"},b:{t:"아이언으로 짧게 빼서 페어웨이",d:"한 타 손해는 감수",l:"S"}},
+ {axis:"JP",q:"연습장에 도착했어요.",a:{t:"오늘 할 것을 정해 둔 순서대로",d:"체크리스트",l:"J"},b:{t:"몸 상태를 보고 하고 싶은 것부터",d:"그날 감각",l:"P"}},
+ {axis:"EI",q:"긴 버디 퍼트가 들어갔어요.",a:{t:"동반자와 하이파이브",d:"같이 기뻐함",l:"E"},b:{t:"속으로 조용히 만족",d:"혼자 음미",l:"I"}},
+ {axis:"TF",q:"라운드가 끝나고 가장 먼저?",a:{t:"스코어카드로 퍼트 수·페어웨이 적중 확인",d:"기록",l:"T"},b:{t:"기억에 남는 샷과 기분을 떠올린다",d:"장면",l:"F"}},
+
+ {axis:"AS",q:"핀까지 8m, 그린 앞에 벙커가 있어요.",a:{t:"핀 바로 겨냥",d:"버디 욕심",l:"A"},b:{t:"그린 중앙 넓은 곳",d:"투퍼트로 마무리",l:"S"}},
+ {axis:"JP",q:"3홀 연속 보기. 계획이 틀어졌어요.",a:{t:"원래 계획으로 돌아가려 애쓴다",d:"루틴 복구",l:"J"},b:{t:"그 자리에서 새로 짠다",d:"즉석 수정",l:"P"}},
+ {axis:"EI",q:"18홀을 도는 동안 나는?",a:{t:"사람들과 어울릴수록 힘이 나요",d:"대화가 에너지",l:"E"},b:{t:"혼자 페이스를 지킬 때 편해요",d:"조용한 집중",l:"I"}},
+ {axis:"TF",q:"내리막 3m 퍼트.",a:{t:"경사와 속도를 계산해 지점을 정한다",d:"계산",l:"T"},b:{t:"그린을 훑어보고 '이 느낌'에 맡긴다",d:"느낌",l:"F"}},
+
+ {axis:"AS",q:"후반 16번 홀, 오늘 라베(최고 기록)에 1타 남았어요.",a:{t:"드라이버 잡고 더 줄이러 간다",d:"기회 왔을 때 승부",l:"A"},b:{t:"우드·유틸로 무조건 지킨다",d:"안전하게 기록 확보",l:"S"}},
+ {axis:"JP",q:"새로운 레슨 내용을 받았을 때 나는?",a:{t:"정리·기록해 두고 다음 날도 반복",d:"체계적 습득",l:"J"},b:{t:"몸에 익을 때까지 느낌으로 쳐 본다",d:"감각적 습득",l:"P"}},
+ {axis:"EI",q:"미스샷이 나온 직후 더 편한 쪽은?",a:{t:"동반자랑 웃어넘기거나 한마디 나눈다",d:"말로 털어냄",l:"E"},b:{t:"잠시 조용히 혼자 정리한다",d:"속으로 복구",l:"I"}},
+ {axis:"TF",q:"코치의 피드백 중 더 잘 이해되는 건?",a:{t:"'헤드가 2도 열려요, 궤도를 안으로'",d:"원리·수치",l:"T"},b:{t:"'물수제비 던지듯 가볍게 채 보세요'",d:"이미지·감각",l:"F"}},
+
+ {axis:"AS",q:"맞바람이 강하게 부는 파3 홀, 핀은 그린 앞 벙커 바로 뒤예요.",a:{t:"한 클럽 크게 잡고 핀 바로 공략",d:"버디 찬스 노림",l:"A"},b:{t:"핀 뒤 넓은 그린 중앙으로 안전하게",d:"보기는 피하기",l:"S"}},
+ {axis:"JP",q:"처음 가 보는 골프장 라운드가 잡혔어요.",a:{t:"미리 홀별 코스 공략과 주의점을 찾아본다",d:"사전 조사",l:"J"},b:{t:"가서 캐디 설명 들으며 부딪혀 본다",d:"현장 적응",l:"P"}},
+ {axis:"EI",q:"연습장에서 공을 칠 때 더 집중이 잘 되는 환경은?",a:{t:"지인들과 같이 치며 서로 봐 줄 때",d:"함께 연습",l:"E"},b:{t:"이어폰 끼거나 조용히 혼자 묵묵히 칠 때",d:"혼자 몰입",l:"I"}},
+ {axis:"TF",q:"새 드라이버나 웨지를 고를 때 가장 먼저 보는 건?",a:{t:"로프트 각도·샤프트 스펙·트랙맨 수치",d:"데이터 비교",l:"T"},b:{t:"어드레스했을 때 눈으로 오는 편안함과 타감",d:"느낌과 감성",l:"F"}},
+
+ {axis:"AS",q:"내기 마지막 18번 홀, 상대와 동타예요. 세컨드 샷이 애매한 거리입니다.",a:{t:"조금 무리해서라도 붙여서 끝낸다",d:"승부수",l:"A"},b:{t:"확실히 온그린 시키고 퍼트로 승부 본다",d:"실수 방지",l:"S"}},
+ {axis:"JP",q:"라운드 전날 연습장에서 공이 유독 안 맞을 때.",a:{t:"원인을 체크리스트대로 하나씩 점검한다",d:"기준 복구",l:"J"},b:{t:"과감히 채 놓고 내일 필드 감에 맡긴다",d:"유연한 전환",l:"P"}},
+ {axis:"EI",q:"라운드 도중 공을 엄청 잘 치는 동반자를 만나면?",a:{t:"말도 걸고 팁도 물으며 금방 친해진다",d:"적극 교류",l:"E"},b:{t:"속으로 감탄하며 내 플레이 리듬을 지킨다",d:"조용한 관찰",l:"I"}},
+ {axis:"TF",q:"오늘 샷이 유독 오른쪽으로 밀릴 때 원인을 찾는 방식은?",a:{t:"스윙 궤도·페이스 앵글·발 정렬을 점검",d:"논리적 분석",l:"T"},b:{t:"몸이 급했나? 템포와 리듬부터 다시 느낀다",d:"감각 조절",l:"F"}},
+
+ {axis:"AS",q:"파4 티샷, 오른쪽은 해저드이고 왼쪽은 페어웨이가 넓어요.",a:{t:"오른쪽 살짝 보고 드로우로 거리 낸다",d:"공격적 라인",l:"A"},b:{t:"무조건 왼쪽 넓은 쪽으로 안전하게 보낸다",d:"해저드 회피",l:"S"}},
+ {axis:"JP",q:"캐디가 추천한 클럽이랑 내 감이 다를 때.",a:{t:"평소 정해 둔 내 야디지 기준을 우선한다",d:"원칙 고수",l:"J"},b:{t:"그 순간 바람과 기분 보고 바로 바꾼다",d:"현장 감각",l:"P"}},
+ {axis:"EI",q:"전반 9홀이 끝나고 그늘집 휴식 시간.",a:{t:"동반자들과 전반전 샷 이야기하며 수다 떤다",d:"분위기 충전",l:"E"},b:{t:"조용히 물 마시며 후반전 홀을 머릿속으로 정리",d:"멘탈 정리",l:"I"}},
+ {axis:"TF",q:"골프 유튜브나 레슨 영상을 볼 때 더 끌리는 쪽은?",a:{t:"'체중 이동 몇 %, 힙 턴 각도' 같은 원리 설명",d:"이론·메커니즘",l:"T"},b:{t:"'야구 배트 휘두르듯, 수건 던지듯' 같은 이미지 레슨",d:"직관·이미지",l:"F"}},
+
+ {axis:"AS",q:"앞 조가 밀려서 티박스에서 10분째 기다리다 드디어 차례예요.",a:{t:"기다린 만큼 시원하게 풀스윙으로 날린다",d:"기세 돌파",l:"A"},b:{t:"몸 굳었을 수 있으니 70% 힘으로 정확히 보낸다",d:"리듬 우선",l:"S"}},
+ {axis:"JP",q:"스코어를 줄이기 위해 평소 내가 더 선호하는 방식은?",a:{t:"주차별 연습 목표와 레슨 과제를 짜서 실행",d:"계획적 훈련",l:"J"},b:{t:"자주 필드에 나가 부딪히며 몸으로 터득",d:"실전 감각",l:"P"}},
+ {axis:"EI",q:"라운드가 끝난 뒤 집으로 돌아가는 길에 나는?",a:{t:"오늘 라운드 사진·스코어를 단톡방에 공유한다",d:"함께 여운",l:"E"},b:{t:"혼자 조용히 오늘 샷들을 복기하며 정리한다",d:"혼자 여운",l:"I"}},
+ {axis:"TF",q:"퍼팅 연습 매트에서 연습할 때 나는?",a:{t:"거리별 백스윙 크기를 자로 잰 듯 맞춘다",d:"정량 연습",l:"T"},b:{t:"홀컵을 보고 손에 익는 거리감을 감으로 익힌다",d:"감각 연습",l:"F"}}
+];
+
+var PQ = [
+ {axis:"CS",q:"주말 연습 계획은?",a:{t:"내가 짜서 같이 따라 한다",d:"코치형",l:"C"},b:{t:"아이가 하자는 대로 도와준다",d:"응원형",l:"S"}},
+ {axis:"RP",q:"대회를 볼 때 내 잣대는?",a:{t:"순위와 타수",d:"결과",l:"R"},b:{t:"배운 것과 버틴 것",d:"과정",l:"P"}},
+ {axis:"DA",q:"아이 샷이 아쉬울 때?",a:{t:"바로 '그게 아니잖아'라고 말한다",d:"지시",l:"D"},b:{t:"스스로 느끼게 질문한다",d:"자율",l:"A"}},
+
+ {axis:"CS",q:"아이 라운드 중 나는?",a:{t:"샷마다 옆에서 같이 보고 코멘트한다",d:"코치형",l:"C"},b:{t:"조용히 따라다니며 분위기만 만든다",d:"응원형",l:"S"}},
+ {axis:"RP",q:"이번 달 연습 목표는?",a:{t:"스코어 몇 타 줄이기",d:"결과",l:"R"},b:{t:"동작이나 태도 하나 개선",d:"과정",l:"P"}},
+ {axis:"DA",q:"아이가 내 생각과 다른 선택을 한다.",a:{t:"내 경험으로 고쳐 준다",d:"지시",l:"D"},b:{t:"해 보게 두고 지켜본다",d:"자율",l:"A"}},
+
+ {axis:"CS",q:"새 레슨이나 코치를 정할 때?",a:{t:"내가 알아보고 결정한다",d:"코치형",l:"C"},b:{t:"아이와 상의해 아이가 정한다",d:"응원형",l:"S"}},
+ {axis:"RP",q:"'잘 친 라운드'는?",a:{t:"성적이 좋았던 라운드",d:"결과",l:"R"},b:{t:"집중과 태도가 좋았던 라운드",d:"과정",l:"P"}},
+ {axis:"DA",q:"코치에게 전할 말은?",a:{t:"내가 정리해서 전달한다",d:"지시",l:"D"},b:{t:"아이가 직접 말하게 한다",d:"자율",l:"A"}},
+
+ {axis:"CS",q:"아이가 '그만하고 싶다'고 한다.",a:{t:"이유를 듣고 설득해서 계속하게 한다",d:"코치형",l:"C"},b:{t:"이유를 듣고 아이 선택을 존중한다",d:"응원형",l:"S"}},
+ {axis:"RP",q:"내년 계획을 세운다면?",a:{t:"성적 목표부터 정한다",d:"결과",l:"R"},b:{t:"성장 목표부터 정한다",d:"과정",l:"P"}},
+ {axis:"DA",q:"라운드 뒤 대화는?",a:{t:"내가 결론을 정리해 준다",d:"지시",l:"D"},b:{t:"아이 생각부터 묻는다",d:"자율",l:"A"}},
+
+ {axis:"CS",q:"아이가 시합 전날 긴장해서 잠을 못 잔다고 해요.",a:{t:"내일 홀별 전략과 루틴을 다시 짚어 준다",d:"직접 정리",l:"C"},b:{t:"'다 잘될 거야' 안심시키고 편하게 재운다",d:"심리 지원",l:"S"}},
+ {axis:"RP",q:"시합에서 아이가 샷은 좋았는데 운이 없어 순위가 밀렸어요.",a:{t:"그래도 순위와 타수가 아쉬워 마음이 무겁다",d:"성적 중심",l:"R"},b:{t:"내용이 좋았으니 다음엔 더 잘 될 거라 믿는다",d:"내용 중심",l:"P"}},
+ {axis:"DA",q:"아이가 라운드 중 3퍼트를 연속으로 했을 때.",a:{t:"'속도가 너무 세잖아, 짧게 봐'라고 짚어 준다",d:"즉각 교정",l:"D"},b:{t:"'그린 스피드가 어땠어?' 스스로 느끼게 묻는다",d:"스스로 파악",l:"A"}},
+
+ {axis:"CS",q:"아이의 골프 용품(채·볼·그립)을 바꿀 때.",a:{t:"내가 스펙과 리뷰를 다 비교해서 골라 준다",d:"부모 주도",l:"C"},b:{t:"아이랑 코치가 직접 쳐 보고 고르게 둔다",d:"현장 존중",l:"S"}},
+ {axis:"RP",q:"레슨을 3개월 받았는데 아직 스코어 변화가 크지 않아요.",a:{t:"투자한 시간과 비용 대비 성적이 안 나와 조급하다",d:"결과 기대",l:"R"},b:{t:"폼이 다듬어지는 시기라 믿고 조금 더 지켜본다",d:"과정 신뢰",l:"P"}},
+ {axis:"DA",q:"아이가 스스로 세운 연습 루틴이 내가 보기엔 비효율적이에요.",a:{t:"바로 멈추게 하고 더 효율적인 순서로 바꿔 준다",d:"방향 수정",l:"D"},b:{t:"일단 해 보게 두고 본인이 불편함을 느끼면 말린다",d:"경험 허용",l:"A"}},
+
+ {axis:"CS",q:"아이가 친구들과 어울려 노느라 연습을 덜 한 날.",a:{t:"남은 시간이라도 채우게 연습장으로 데려간다",d:"훈련 관리",l:"C"},b:{t:"어린 나이에 친구도 중요하다며 넘어가 준다",d:"여유 존중",l:"S"}},
+ {axis:"RP",q:"아이가 대회에서 상을 못 받고 돌아온 날.",a:{t:"어디서 타수를 잃었는지 스코어카드부터 펼친다",d:"원인 분석",l:"R"},b:{t:"'오늘 끝까지 포기 안 해서 멋졌어' 먼저 안아 준다",d:"태도 격려",l:"P"}},
+ {axis:"DA",q:"시합 전날 코스 전략을 짤 때.",a:{t:"'이 홀은 드라이버 치지 마'처럼 내가 정해 준다",d:"전략 지시",l:"D"},b:{t:"'너는 이 홀 어떻게 치고 싶어?' 아이 의견을 따른다",d:"선택 존중",l:"A"}},
+
+ {axis:"CS",q:"시합장에서 다른 학부모들이 내 아이 스윙에 대해 한마디 할 때.",a:{t:"내가 파악한 아이 스윙 상태와 계획을 조목조목 말한다",d:"코치 입장",l:"C"},b:{t:"웃으며 듣고 흘린 뒤 코치와 아이에게만 맡긴다",d:"선 긋기",l:"S"}},
+ {axis:"RP",q:"아이를 보며 가장 뿌듯함을 느끼는 순간은?",a:{t:"라이벌을 이기거나 입상 트로피를 들어 올릴 때",d:"성취의 순간",l:"R"},b:{t:"예전엔 못 넘던 위기를 의연하게 이겨 내는 걸 볼 때",d:"성장의 순간",l:"P"}},
+ {axis:"DA",q:"아이가 진로(프로·아마·취미)를 고민할 때.",a:{t:"현실적인 가능성을 따져 내가 방향을 제시한다",d:"진로 가이드",l:"D"},b:{t:"아이가 진짜 원하는 게 뭔지 충분히 고민하게 기다린다",d:"자기 결정",l:"A"}}
+];
+
+var LETTER_INFO = {
+  golfer: {
+    A:{label:"공격형",en:"Attack",vs:"S",vsLabel:"안정형",desc:"위험이 있어도 버디·이글 기회를 먼저 보고 과감하게 핀을 겨냥하는 성향이에요."},
+    S:{label:"안정형",en:"Safe",vs:"A",vsLabel:"공격형",desc:"큰 실수를 피하고 페어웨이·그린 중앙으로 안전하게 타수를 지키는 성향이에요."},
+    J:{label:"계획형",en:"Plan",vs:"P",vsLabel:"즉흥형",desc:"라운드 전 코스 공략과 루틴을 미리 정해 두고 그대로 풀어가려는 성향이에요."},
+    P:{label:"즉흥형",en:"Play",vs:"J",vsLabel:"계획형",desc:"그날 컨디션과 현장 감각을 보면서 상황에 맞게 유연하게 판단하는 성향이에요."},
+    E:{label:"함께형",en:"Together",vs:"I",vsLabel:"혼자형",desc:"동반자와 어울리고 분위기를 나눌 때 에너지가 올라가는 성향이에요."},
+    I:{label:"혼자형",en:"Solo",vs:"E",vsLabel:"함께형",desc:"조용히 자기 루틴과 페이스에 집중할 때 실력이 가장 잘 나오는 성향이에요."},
+    T:{label:"숫자형",en:"Data",vs:"F",vsLabel:"느낌형",desc:"거리·바람·스코어 기록처럼 눈으로 확인되는 숫자와 근거를 믿고 치는 성향이에요."},
+    F:{label:"느낌형",en:"Feel",vs:"T",vsLabel:"숫자형",desc:"샷의 감각과 그린 이미지, 그날 몸의 느낌을 믿고 플레이하는 성향이에요."}
+  },
+  parent: {
+    C:{label:"코치형",en:"Coach",vs:"S",vsLabel:"응원형",desc:"연습 계획부터 라운드 피드백까지 부모가 직접 챙기고 이끄는 성향이에요."},
+    S:{label:"응원형",en:"Supporter",vs:"C",vsLabel:"코치형",desc:"판단과 선택은 아이에게 맡기고 뒤에서 분위기와 환경을 받쳐 주는 성향이에요."},
+    R:{label:"결과형",en:"Result",vs:"P",vsLabel:"과정형",desc:"대회 순위나 타수처럼 눈에 보이는 성적과 목표 달성을 중심에 두는 성향이에요."},
+    P:{label:"과정형",en:"Process",vs:"R",vsLabel:"결과형",desc:"당장의 스코어보다 기본기·태도·꾸준한 성장 과정을 더 크게 보는 성향이에요."},
+    D:{label:"지시형",en:"Direct",vs:"A",vsLabel:"자율형",desc:"아쉬운 부분이 보이면 바로 짚어 주고 방향을 정리해 주는 성향이에요."},
+    A:{label:"자율형",en:"Autonomy",vs:"D",vsLabel:"지시형",desc:"바로 답을 주기보다 질문하고 기다리며 아이가 스스로 깨닫게 두는 성향이에요."}
+  }
+};
+
+var app = document.getElementById("app");
+var state = {view:"home", mode:null, step:0, answers:[]};
+
+function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function save(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function loadJSON(k,def){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):def; }catch(e){ return def; } }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function showToast(msg){
+  var t=document.getElementById("toast");
+  if(!t) return;
+  t.textContent=msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer=setTimeout(function(){ t.classList.remove("show"); },2400);
+}
+
+var PUBLIC_WEB_URL = "https://kjkim8013.github.io/pickle-barn-office/golbti/";
+var FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSchO0Ug6GV3eqq7FW_W7FQyPcX1W39aTp-mBckw6-rGijy4tg/formResponse";
+var IS_PUBLIC_WEB = (function(){ try{ return location.hostname === "kjkim8013.github.io"; }catch(e){ return false; } })();
+
+function getShareUrl(){
+  try{
+    if(location.protocol==="http:" || location.protocol==="https:"){
+      return location.origin + location.pathname;
+    }
+  }catch(e){}
+  return PUBLIC_WEB_URL;
+}
+
+function pctsToStr(mode, pcts){
+  if(!pcts) return "";
+  var pairs = mode==="golfer" ? [["A","S"],["J","P"],["E","I"],["T","F"]] : [["C","S"],["R","P"],["D","A"]];
+  var arr = [];
+  pairs.forEach(function(pr){
+    var v = pcts[pr[0]];
+    if(typeof v==="number") arr.push(v);
+  });
+  return arr.length===pairs.length ? arr.join(",") : "";
+}
+
+function parsePctsStr(mode, p){
+  if(!p) return null;
+  var arr = String(p).split(",").map(function(x){ return parseInt(x,10); });
+  var pairs = mode==="golfer" ? [["A","S"],["J","P"],["E","I"],["T","F"]] : [["C","S"],["R","P"],["D","A"]];
+  if(arr.length!==pairs.length || arr.some(function(v){return isNaN(v);})) return null;
+  var pcts = {};
+  pairs.forEach(function(pr, idx){
+    var v = Math.max(0, Math.min(100, arr[idx]));
+    pcts[pr[0]] = v;
+    pcts[pr[1]] = 100 - v;
+  });
+  return pcts;
+}
+
+function submitToOwner(name, mode, code, pcts){
+  var body = new URLSearchParams();
+  body.append("entry.1863287175", name);
+  body.append("entry.47106219", mode);
+  body.append("entry.1206172235", code);
+  body.append("entry.460383207", pctsToStr(mode, pcts));
+  return fetch(FORM_ACTION, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+    body: body.toString()
+  });
+}
+
+function buildResultShareUrl(mode, code, pcts, name){
+  var base = getShareUrl();
+  if(!base) return "";
+  var pairs = mode==="golfer" ? [["A","S"],["J","P"],["E","I"],["T","F"]] : [["C","S"],["R","P"],["D","A"]];
+  var pArr = [];
+  if(pcts){
+    pairs.forEach(function(pr){
+      var v = pcts[pr[0]];
+      if(typeof v==="number") pArr.push(v);
+    });
+  }
+  var q = "m=" + encodeURIComponent(mode) + "&r=" + encodeURIComponent(code);
+  if(pArr.length===pairs.length) q += "&p=" + pArr.join(",");
+  if(name) q += "&n=" + encodeURIComponent(name);
+  return base + (base.indexOf("?")>-1 ? "&" : "?") + q;
+}
+
+function header(){
+  return '<div class="hero">'+
+    '<div class="brand"><span class="dot"></span>GOLBTI · PRO EDITION</div>'+
+    '<h1>골BTI</h1>'+
+    '<p class="sub">골프 성향 정밀 테스트! 측정이 끝나면 한눈에 보는 결과 포스터가 만들어져요.</p>'+
+  '</div>';
+}
+
+function comboLine(g,p){
+  var notes=[];
+  var pD=p[2]==="D", pC=p[0]==="C", pR=p[1]==="R";
+  var gP=g[1]==="P", gI=g[2]==="I", gF=g[3]==="F", gJ=g[1]==="J";
+  if(pD&&gP) notes.push("지시가 잦으면 즉흥형 아이는 위축돼요. '해봐'보다 '어떻게 하고 싶어?'가 잘 통해요.");
+  else if(pD&&gJ) notes.push("계획형 아이는 지시보다 체크가 편해요. '계획대로 됐어?' 한 마디면 충분해요.");
+  if(pR&&gF) notes.push("성적표보다 기억에 남는 샷을 물어보면 훨씬 잘 열려요.");
+  if(pC&&gI) notes.push("조용한 아이에겐 라운드 직후보다 30분 뒤에 물어보세요.");
+  if(p[0]==="S"&&p[2]==="A"&&gJ) notes.push("계획형 아이는 스스로 계획표를 만들게 두는 게 가장 편해요.");
+  if(!notes.length) notes.push("서로의 속도가 달라도 괜찮아요. 부모는 '응원', 코치는 '기술'로 역할을 나누면 가장 편해요.");
+  return notes.slice(0,2).join(" ");
+}
+
+function renderHome(){
+  var hist=loadJSON("golf_mbti_history",[]);
+  var h=header();
+
+  h+='<button class="pick" data-act="start" data-mode="golfer">'+
+     '<span class="t">🏌️ 골퍼 골BTI 테스트</span>'+
+     '<span class="d">내 플레이 스타일, 성향 비율(%), 포스터 이미지 저장 및 공유까지</span>'+
+     '<span class="meta"><span class="pill">16유형 · 32문항</span><span class="pill sky">4단계 정밀 측정</span></span></button>';
+
+  h+='<button class="pick" data-act="start" data-mode="parent">'+
+     '<span class="t">👨‍👩‍👧 골프 부모 골BTI 테스트</span>'+
+     '<span class="d">아이를 대하는 방식, 성향 강도(%), 코치와 부모의 역할 나누기</span>'+
+     '<span class="meta"><span class="pill">8유형 · 24문항</span><span class="pill sun">주니어·가족용</span></span></button>';
+
+  if(!IS_PUBLIC_WEB){
+    h+='<div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0;display:flex;align-items:center;justify-content:space-between">'+
+       '<h3 style="margin:0">📥 접수된 결과 (나만 보기)</h3>'+
+       '<button class="histDel" data-act="refreshSubs" style="color:var(--green-deep);font-weight:700">↻ 새로고침</button></div>'+
+       '<div id="subList" style="font-size:13px;color:var(--ink-soft);margin-top:8px">불러오는 중...</div></div>';
+  }
+
+  if(hist.length){
+    h+='<div class="card" style="margin-top:14px"><div class="sec" style="margin-top:0"><h3>직접 저장한 기록 ('+hist.length+')</h3>';
+    hist.forEach(function(item,idx){
+      var t = item.mode==="golfer"?GOLF_TYPES[item.code]:PARENT_TYPES[item.code];
+      if(!t) return;
+      h+='<div class="histItem" data-act="openHist" data-idx="'+idx+'">'+
+         '<div class="l"><b>'+t.emoji+' '+esc(item.name)+' · '+esc(t.name)+' ('+item.code+')</b>'+
+         '<span>'+(item.mode==="golfer"?"골퍼":"부모")+' · '+esc(item.date)+'</span></div>'+
+         '<button class="histDel" data-act="delHist" data-idx="'+idx+'" title="삭제">✕</button></div>';
+    });
+    h+='</div></div>';
+  }
+
+  h+='<p class="foot">'+(IS_PUBLIC_WEB ? '테스트를 마치면 내 결과를 이미지로 저장하거나 공유할 수 있어요.' : '친구·회원에게 보내려면 결과 화면의 링크를 복사하거나 아래 주소로 바로 보내세요:<br>'+PUBLIC_WEB_URL)+'</p>';
+  app.innerHTML=h;
+  if(!IS_PUBLIC_WEB) loadSubmissions();
+}
+
+function loadSubmissions(){
+  var box=document.getElementById("subList");
+  if(!box) return;
+  fetch("api/submissions").then(function(r){ return r.json(); }).then(function(res){
+    if(!res || !res.ok){
+      box.textContent="불러오지 못했어요. 잠시 후 다시 눌러 주세요.";
+      return;
+    }
+    var items=res.items||[];
+    window._subItems=items;
+    if(!items.length){
+      box.textContent="아직 접수된 결과가 없어요. 링크를 뿌린 뒤 사람들이 이름을 적어 보내면 여기에 모입니다.";
+      return;
+    }
+    var out="";
+    items.forEach(function(it,idx){
+      var t = it.mode==="golfer"?GOLF_TYPES[it.code]:PARENT_TYPES[it.code];
+      var title = t ? (t.emoji+" "+esc(it.name)+" · "+esc(t.name)+" ("+it.code+")") : (esc(it.name)+" ("+it.code+")");
+      out+='<div class="histItem" data-act="openSub" data-idx="'+idx+'">'+
+           '<div class="l"><b>'+title+'</b><span>'+(it.mode==="golfer"?"골퍼":"부모")+' · '+esc(it.date)+'</span></div>'+
+           '<span style="font-size:12px;color:var(--green-deep);font-weight:700">보기 ›</span></div>';
+    });
+    box.innerHTML=out;
+  }).catch(function(){
+    box.textContent="불러오지 못했어요.";
+  });
+}
+
+function renderQuiz(){
+  var list = state.mode==="golfer"?GQ:PQ;
+  var q=list[state.step];
+  var pct=Math.round((state.step/list.length)*100);
+  var h='<div class="topBar"><span class="topBrand">GOLBTI · '+(state.mode==="golfer"?"GOLFER":"PARENT")+'</span>'+
+        '<span class="qnum">'+String(state.step+1).padStart(2,"0")+' / '+list.length+'</span></div>';
+  h+='<div class="bar"><i style="width:'+pct+'%"></i></div>';
+  h+='<div class="q">'+esc(q.q)+'</div>';
+
+  h+='<div class="versus">'+
+     '<div class="vSide a"><span class="vTag">A 성향</span><b>'+esc(q.a.t)+'</b><span>'+esc(q.a.d)+'</span></div>'+
+     '<div class="vSide b"><span class="vTag">B 성향</span><b>'+esc(q.b.t)+'</b><span>'+esc(q.b.d)+'</span></div>'+
+     '</div>';
+
+  h+='<div class="scaleWrap"><p class="scaleHint">어느 쪽에 얼마나 가까운지 눌러 주세요</p><div class="scaleBtns">'+
+     '<button class="sBtn a2" data-act="ans" data-l="'+q.a.l+'" data-w="2"><strong>확실히 A</strong><small>딱 내 얘기</small></button>'+
+     '<button class="sBtn" data-act="ans" data-l="'+q.a.l+'" data-w="1"><strong>약간 A</strong><small>이쪽에 가까움</small></button>'+
+     '<button class="sBtn" data-act="ans" data-l="'+q.b.l+'" data-w="1"><strong>약간 B</strong><small>이쪽에 가까움</small></button>'+
+     '<button class="sBtn b2" data-act="ans" data-l="'+q.b.l+'" data-w="2"><strong>확실히 B</strong><small>딱 내 얘기</small></button>'+
+     '</div></div>';
+
+  h+='<button class="ghost" data-act="back">← 이전</button>';
+  app.innerHTML=h;
+}
+
+function computeStats(mode, answers){
+  var scores={};
+  answers.forEach(function(item){
+    scores[item.l]=(scores[item.l]||0)+item.w;
+  });
+  var pairs = mode==="golfer" ? [["A","S"],["J","P"],["E","I"],["T","F"]] : [["C","S"],["R","P"],["D","A"]];
+  var code="";
+  var pcts={};
+  pairs.forEach(function(pair){
+    var l1=pair[0], l2=pair[1];
+    var v1=scores[l1]||0, v2=scores[l2]||0;
+    var tot=v1+v2;
+    var p1=tot?Math.round((v1/tot)*100):50;
+    var p2=100-p1;
+    var win = v1>=v2 ? l1 : l2;
+    code+=win;
+    pcts[l1]=p1; pcts[l2]=p2;
+  });
+  return {code:code, pcts:pcts};
+}
+
+function renderResult(mode, code, fromSaved, customPcts, customName, isSharedView){
+  var isG = mode==="golfer";
+  var t = isG?GOLF_TYPES[code]:PARENT_TYPES[code];
+  var infoMap = LETTER_INFO[isG?"golfer":"parent"];
+  var pcts = customPcts || loadJSON(isG?"golf_pcts":"parent_pcts", null);
+  var shareUrl = getShareUrl();
+  var resultUrl = buildResultShareUrl(mode, code, pcts, customName);
+
+  /* 1. 한눈에 보는 결과 포스터 카드 */
+  var h='';
+  if(isSharedView){
+    h+='<div style="text-align:center;margin-bottom:10px"><span class="pill" style="font-size:12.5px;padding:6px 12px">'+(customName?esc(customName)+' 님의 골BTI 결과':'👀 공유된 골BTI 결과')+'</span></div>';
+  }
+  h+='<div class="poster" id="posterCard">';
+  h+='<div class="posterTop">';
+  h+='<div class="posterHead"><span>GOLBTI · '+(isG?"GOLFER":"PARENT")+'</span><span>'+(customName?esc(customName):code)+'</span></div>';
+  h+='<span class="posterEmoji">'+t.emoji+'</span>';
+  h+='<h1 class="posterTitle">'+esc(t.name)+'</h1>';
+  h+='<p class="posterTag">'+esc(t.tag)+'</p>';
+  h+='<div class="code">'+code.split("").map(function(c){
+    var info = infoMap[c];
+    var pStr = (pcts && typeof pcts[c]==="number") ? (" · "+pcts[c]+"%") : "";
+    return '<div><b>'+c+'</b><span>'+esc(info?info.label:"")+pStr+'</span></div>';
+  }).join("")+'</div>';
+  h+='</div>';
+
+  h+='<div class="posterBody">';
+  if(t.sting){
+    h+='<div class="posterSting"><div class="sk">⚡ 찔리는 한 줄</div><div class="sv">'+esc(t.sting)+'</div></div>';
+  }
+  h+='<div class="miniBars">';
+  code.split("").forEach(function(c){
+    var info = infoMap[c];
+    if(!info) return;
+    var lp = (pcts && typeof pcts[c]==="number") ? pcts[c] : 72;
+    var rp = 100 - lp;
+    h+='<div class="miniBarRow">'+
+       '<div class="miniBarTop"><span class="l">'+c+' '+esc(info.label)+' '+lp+'%</span><span class="r">'+rp+'% '+esc(info.vsLabel)+' '+info.vs+'</span></div>'+
+       '<div class="miniTrack"><div class="miniFill" style="width:'+lp+'%"></div></div></div>';
+  });
+  h+='</div>';
+
+  if(isG){
+    h+='<div class="posterGrid">'+
+       '<div class="pCell"><b>💚 찰떡 동반자</b><span>'+esc(t.fit)+'</span></div>'+
+       '<div class="pCell bad"><b>💥 최악 궁합</b><span>'+esc(t.worst)+'</span></div>'+
+       '</div>';
+  }else{
+    h+='<div class="posterGrid">'+
+       '<div class="pCell"><b>💚 강점</b><span>'+esc(t.good)+'</span></div>'+
+       '<div class="pCell bad"><b>👧 아이 케미</b><span>'+esc(t.match)+'</span></div>'+
+       '</div>';
+  }
+  h+='<div class="posterFoot"><span>⛳ 골BTI 성향 테스트</span><span>'+(shareUrl?esc(shareUrl):'내 골프 스타일 한눈에 보기')+'</span></div>';
+  h+='</div></div>';
+
+  /* 2. 공유 뷰면 '나도 해보기' CTA, 내 뷰면 포스터 저장·공유 링크 */
+  if(isSharedView){
+    h+='<button class="btn" data-act="home" style="margin-top:4px;margin-bottom:14px;font-size:16.5px;padding:16px">🎯 나도 골BTI 테스트 해보기</button>';
+  }else{
+    h+='<div class="shareBar">'+
+       '<button class="shareBtn img" data-act="savePoster">🖼️ 포스터 이미지 저장</button>'+
+       '<button class="shareBtn copy" data-act="copyResult">🔗 내 결과 링크 · 문구</button>'+
+       '</div>';
+
+    h+='<div class="copyBox" id="copyBox">'+
+       '<div class="copyBoxTop"><span>길게 눌러 복사해서 친구에게 보내세요</span><button class="histDel" data-act="closeCopy">닫기</button></div>'+
+       '<div class="copyText" id="copyText"></div>'+
+       '</div>';
+  }
+
+  /* 3. 상세 분석 */
+  h+='<div class="sec"><h3>성향 강도 상세</h3><div class="specList">';
+  code.split("").forEach(function(c){
+    var info = infoMap[c];
+    if(!info) return;
+    var leftPct = (pcts && typeof pcts[c]==="number") ? pcts[c] : 72;
+    var rightPct = 100 - leftPct;
+    var strength = leftPct>=80 ? "매우 뚜렷함" : (leftPct>=65 ? "분명한 편" : "상황 따라 유연함");
+    h+='<div class="specItem">'+
+       '<div class="specTop"><span class="left">'+c+' '+esc(info.label)+' '+leftPct+'%</span><span style="font-size:11.5px;color:var(--ink-soft)">'+strength+'</span><span class="right">'+rightPct+'% '+esc(info.vsLabel)+' '+info.vs+'</span></div>'+
+       '<div class="specBar"><div class="specFill" style="width:'+leftPct+'%"></div></div>'+
+       '<p class="specDesc">'+esc(info.desc)+'</p></div>';
+  });
+  h+='</div></div>';
+
+  if(isG){
+    h+='<div class="two" style="margin-top:14px">'+
+       '<div class="kv"><div class="k">잘 맞는 코스</div><div class="v">'+esc(t.like)+'</div></div>'+
+       '<div class="kv sky"><div class="k">힘든 코스</div><div class="v">'+esc(t.hard)+'</div></div></div>';
+  }else{
+    h+='<div class="two" style="margin-top:14px">'+
+       '<div class="kv"><div class="k">강점</div><div class="v">'+esc(t.good)+'</div></div>'+
+       '<div class="kv sun"><div class="k">그림자</div><div class="v">'+esc(t.shadow)+'</div></div></div>';
+  }
+
+  if(isG){
+    h+='<div class="coachBox"><div class="sec" style="margin-top:0"><h3>이 사람 정확히 파악하기 · 레슨 포인트</h3>'+
+       '<div class="coachGrid">'+
+       '<div class="coachRow"><b>💬 먹히는 말투 & 코칭법</b><span>'+esc(t.talk)+'</span></div>'+
+       '<div class="coachRow"><b>⚡ 멘탈 흔들릴 때 신호</b><span>'+esc(t.signal)+'</span></div>'+
+       '<div class="coachRow"><b>⛳ 연습장 vs 필드 차이</b><span>'+esc(t.gap)+'</span></div>'+
+       '<div class="coachRow"><b>🗣️ 마음 여는 첫 질문</b><span>'+esc(t.opener)+'</span></div>'+
+       '</div></div></div>';
+  }else{
+    h+='<div class="coachBox"><div class="sec" style="margin-top:0"><h3>부모님 응대 · 대화 포인트</h3>'+
+       '<div class="coachGrid">'+
+       '<div class="coachRow"><b>💬 코치가 건네기 좋은 한 마디</b><span>'+esc(t.talk)+'</span></div>'+
+       '<div class="coachRow"><b>👧 이 유형의 아이와의 케미</b><span>'+esc(t.match)+'</span></div>'+
+       '</div></div></div>';
+  }
+
+  h+='<div class="card" style="margin-top:14px">';
+  h+='<div class="sec" style="margin-top:0"><h3>조심할 상황</h3><ul class="rows">'+t.care.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></div>';
+  h+='<div class="sec"><h3>해결 방안</h3><ul class="rows">'+t.fix.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul></div>';
+  if(isG){ h+='<div class="sec"><h3>레슨 설계 요약</h3><p style="font-size:14px;margin:0">'+esc(t.coach)+'</p></div>'; }
+  h+='</div>';
+
+  if(!isSharedView){
+    if(IS_PUBLIC_WEB){
+      h+='<div class="card"><div class="sec" style="margin-top:0"><h3>📩 내 결과 보내기 (비공개)</h3>'+
+         '<p style="font-size:13px;color:var(--ink-soft);margin:0 0 8px">이름을 입력해 저장하면 대표님(김국진 프로)에게만 비공개로 전달돼요.</p>'+
+         '<div class="saveRow"><input class="saveInput" id="saveName" placeholder="이름 또는 닉네임 입력" value="'+(customName?esc(customName):'')+'">'+
+         '<button class="saveBtn" data-act="sendToOwner" data-mode="'+mode+'" data-code="'+code+'">보내기</button></div>'+
+         '<div id="saveMsg" style="font-size:12.5px;color:var(--green-deep);margin-top:6px"></div></div></div>';
+    }else{
+      h+='<div class="card"><div class="sec" style="margin-top:0"><h3>이 결과 이름 붙여 저장하기</h3>'+
+         '<p style="font-size:13px;color:var(--ink-soft);margin:0 0 8px">회원·학생·부모님 이름으로 저장해 두면 나중에 다시 열어볼 수 있어요.</p>'+
+         '<div class="saveRow"><input class="saveInput" id="saveName" placeholder="예: 김민수 회원님" value="'+(customName?esc(customName):'')+'">'+
+         '<button class="saveBtn" data-act="savePerson" data-mode="'+mode+'" data-code="'+code+'">저장</button></div>'+
+         '<div id="saveMsg" style="font-size:12.5px;color:var(--green-deep);margin-top:6px"></div></div></div>';
+    }
+  }
+
+  if(!fromSaved && !isSharedView){
+    save(isG?"golf_result":"parent_result", code);
+    if(pcts) save(isG?"golf_pcts":"parent_pcts", JSON.stringify(pcts));
+  }
+
+  h+='<div class="sec">';
+  if(isSharedView){
+    h+='<button class="btn" data-act="home">🎯 나도 골BTI 테스트 해보기</button>';
+  }else{
+    h+='<button class="btn" data-act="start" data-mode="'+mode+'">다시 해 보기</button>';
+    h+='<button class="btn line" data-act="start" data-mode="'+(isG?"parent":"golfer")+'">'+ (isG?"부모 골BTI 해 보기":"골퍼 골BTI 해 보기") +'</button>';
+    h+='<button class="btn line" data-act="home">처음으로</button>';
+  }
+  h+='</div>';
+  app.innerHTML=h;
+  window._lastResult = {mode:mode, code:code, pcts:pcts, name:customName||""};
+  window.scrollTo(0,0);
+}
+
+/* Canvas 포스터 생성 */
+function drawRoundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.lineTo(x+w-r, y);
+  ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+  ctx.lineTo(x+w, y+h-r);
+  ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+  ctx.lineTo(x+r, y+h);
+  ctx.quadraticCurveTo(x, y+h, x, y+h-r);
+  ctx.lineTo(x, y+r);
+  ctx.quadraticCurveTo(x, y, x+r, y);
+  ctx.closePath();
+}
+
+function wrapLines(ctx, text, maxW){
+  var words = String(text).split("");
+  var lines = [];
+  var line = "";
+  for(var i=0;i<words.length;i++){
+    var test = line + words[i];
+    if(ctx.measureText(test).width > maxW && line.length > 0){
+      lines.push(line);
+      line = words[i];
+    }else{
+      line = test;
+    }
+  }
+  if(line) lines.push(line);
+  return lines;
+}
+
+function buildPosterBlob(cb){
+  var cur = window._lastResult;
+  if(!cur) return;
+  var isG = cur.mode==="golfer";
+  var code = cur.code;
+  var t = isG?GOLF_TYPES[code]:PARENT_TYPES[code];
+  var infoMap = LETTER_INFO[isG?"golfer":"parent"];
+  var pcts = cur.pcts || loadJSON(isG?"golf_pcts":"parent_pcts", null);
+  var shareUrl = getShareUrl();
+
+  var W = 1080, H = 1440;
+  var cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  var ctx = cv.getContext("2d");
+
+  // 배경
+  ctx.fillStyle = "#ECFDF5";
+  ctx.fillRect(0, 0, W, H);
+
+  // 메인 카드 프레임
+  var pad = 44;
+  var cw = W - pad*2, ch = H - pad*2;
+  ctx.save();
+  drawRoundRect(ctx, pad, pad, cw, ch, 44);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "#BFEAD7";
+  ctx.stroke();
+  ctx.clip();
+
+  // 상단 그라데이션 헤더
+  var headerH = 440;
+  var grad = ctx.createLinearGradient(pad, pad, pad+cw, pad+headerH);
+  grad.addColorStop(0, "#059669");
+  grad.addColorStop(0.55, "#10B981");
+  grad.addColorStop(1, "#0EA5E9");
+  ctx.fillStyle = grad;
+  ctx.fillRect(pad, pad, cw, headerH);
+
+  // 장식 원
+  ctx.fillStyle = "rgba(255,255,255,0.12)";
+  ctx.beginPath(); ctx.arc(pad+cw-40, pad+headerH-20, 150, 0, Math.PI*2); ctx.fill();
+
+  var x0 = pad + 56, maxTW = cw - 112;
+  ctx.fillStyle = "rgba(255,255,255,0.92)";
+  ctx.font = "bold 24px sans-serif";
+  ctx.fillText("GOLBTI · " + (isG?"GOLFER":"PARENT"), x0, pad+66);
+  if(cur.name){
+    var nmW = ctx.measureText(cur.name).width;
+    ctx.fillText(cur.name, pad+cw-56-nmW, pad+66);
+  }
+
+  // 이모지 + 타이틀
+  ctx.font = "84px sans-serif";
+  ctx.fillText(t.emoji, x0, pad+165);
+
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "bold 56px Jua, Pretendard, sans-serif";
+  ctx.fillText(t.name, x0, pad+242);
+
+  // 한 줄 설명
+  ctx.fillStyle = "rgba(255,255,255,0.95)";
+  ctx.font = "500 26px Pretendard, sans-serif";
+  var tagLines = wrapLines(ctx, t.tag, maxTW).slice(0,2);
+  tagLines.forEach(function(ln, idx){
+    ctx.fillText(ln, x0, pad+294 + idx*36);
+  });
+
+  // 4글자(또는 3글자) 코드 박스
+  var letters = code.split("");
+  var boxGap = 16;
+  var boxW = (maxTW - boxGap*(letters.length-1)) / letters.length;
+  var boxY = pad + 356, boxH = 104;
+  // 헤더 높이를 코드 박스 아래까지 살짝 확장
+  letters.forEach(function(c, i){
+    var bx = x0 + i*(boxW + boxGap);
+    drawRoundRect(ctx, bx, boxY-36, boxW, boxH, 22);
+    ctx.fillStyle = "rgba(255,255,255,0.22)";
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "rgba(255,255,255,0.45)";
+    ctx.stroke();
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "bold 44px sans-serif";
+    var cw1 = ctx.measureText(c).width;
+    ctx.fillText(c, bx + (boxW-cw1)/2, boxY+14);
+
+    var info = infoMap[c];
+    var pStr = (pcts && typeof pcts[c]==="number") ? (" " + pcts[c] + "%") : "";
+    var lbl = (info?info.label:"") + pStr;
+    ctx.font = "600 20px Pretendard, sans-serif";
+    var lw = ctx.measureText(lbl).width;
+    ctx.fillText(lbl, bx + (boxW-lw)/2, boxY+48);
+  });
+
+  var curY = pad + headerH + 38;
+
+  // 찔리는 한 줄
+  if(t.sting){
+    ctx.font = "bold 26px Pretendard, sans-serif";
+    var sLines = wrapLines(ctx, t.sting, maxTW - 52).slice(0,2);
+    var sH = 66 + sLines.length * 36;
+    drawRoundRect(ctx, x0, curY, maxTW, sH, 24);
+    ctx.fillStyle = "#FEF3C7";
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "#F59E0B";
+    ctx.stroke();
+
+    ctx.fillStyle = "#B45309";
+    ctx.font = "bold 20px Pretendard, sans-serif";
+    ctx.fillText("⚡ 찔리는 한 줄", x0+26, curY+36);
+
+    ctx.fillStyle = "#142820";
+    ctx.font = "bold 26px Pretendard, sans-serif";
+    sLines.forEach(function(ln, idx){
+      ctx.fillText(ln, x0+26, curY+72 + idx*36);
+    });
+    curY += sH + 30;
+  }
+
+  // 성향 강도 바
+  ctx.fillStyle = "#059669";
+  ctx.font = "bold 21px sans-serif";
+  ctx.fillText("성향 강도 (%)", x0, curY);
+  curY += 22;
+
+  letters.forEach(function(c){
+    var info = infoMap[c];
+    if(!info) return;
+    var lp = (pcts && typeof pcts[c]==="number") ? pcts[c] : 72;
+    var rp = 100 - lp;
+
+    ctx.font = "bold 22px Pretendard, sans-serif";
+    ctx.fillStyle = "#059669";
+    ctx.fillText(c + " " + info.label + " " + lp + "%", x0, curY+22);
+
+    var rTxt = rp + "% " + info.vsLabel + " " + info.vs;
+    var rW = ctx.measureText(rTxt).width;
+    ctx.fillStyle = "#0369A1";
+    ctx.fillText(rTxt, x0+maxTW-rW, curY+22);
+
+    // 트랙
+    drawRoundRect(ctx, x0, curY+34, maxTW, 18, 9);
+    ctx.fillStyle = "#E0F2FE";
+    ctx.fill();
+
+    var fw = Math.max(18, Math.round(maxTW * (lp/100)));
+    drawRoundRect(ctx, x0, curY+34, fw, 18, 9);
+    ctx.fillStyle = "#10B981";
+    ctx.fill();
+
+    curY += 72;
+  });
+
+  curY += 12;
+
+  // 2칸 핵심 요약 (찰떡/최악 또는 강점/아이케미)
+  var colGap = 20;
+  var colW = (maxTW - colGap) / 2;
+  var colH = 210;
+  var leftTitle = isG ? "💚 찰떡 동반자" : "💚 강점";
+  var leftBody = isG ? t.fit : t.good;
+  var rightTitle = isG ? "💥 최악 궁합" : "👧 아이 케미";
+  var rightBody = isG ? t.worst : t.match;
+
+  function drawInfoBox(bx, by, bg, bd, tc, title, body){
+    drawRoundRect(ctx, bx, by, colW, colH, 24);
+    ctx.fillStyle = bg; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = bd; ctx.stroke();
+
+    ctx.fillStyle = tc;
+    ctx.font = "bold 21px Pretendard, sans-serif";
+    ctx.fillText(title, bx+24, by+40);
+
+    ctx.fillStyle = "#142820";
+    ctx.font = "500 22px Pretendard, sans-serif";
+    var bl = wrapLines(ctx, body, colW - 48).slice(0,4);
+    bl.forEach(function(ln, idx){
+      ctx.fillText(ln, bx+24, by+80 + idx*32);
+    });
+  }
+
+  drawInfoBox(x0, curY, "#F4FBF7", "#DCECE3", "#059669", leftTitle, leftBody);
+  drawInfoBox(x0+colW+colGap, curY, "#FFF7ED", "#FED7AA", "#C2410C", rightTitle, rightBody);
+
+  // 하단 푸터 + 링크
+  var footY = pad + ch - 48;
+  ctx.strokeStyle = "#DCECE3";
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(x0, footY-42); ctx.lineTo(x0+maxTW, footY-42); ctx.stroke();
+
+  ctx.fillStyle = "#059669";
+  ctx.font = "bold 24px Pretendard, sans-serif";
+  ctx.fillText("⛳ 골BTI 성향 테스트", x0, footY);
+
+  var footRight = shareUrl || "나도 골BTI 해보기!";
+  ctx.fillStyle = "#567065";
+  ctx.font = "500 20px Pretendard, sans-serif";
+  var frW = ctx.measureText(footRight).width;
+  if(frW > maxTW - 280){
+    footRight = footRight.slice(0, 38) + "...";
+    frW = ctx.measureText(footRight).width;
+  }
+  ctx.fillText(footRight, x0+maxTW-frW, footY);
+
+  ctx.restore();
+
+  if(cv.toBlob){
+    cv.toBlob(function(blob){ cb(blob, cv); }, "image/png");
+  }else{
+    cb(null, cv);
+  }
+}
+
+function downloadPoster(){
+  buildPosterBlob(function(blob, cv){
+    var cur = window._lastResult || {code:"RESULT"};
+    var fname = "골BTI_" + cur.code + ".png";
+    var url = blob ? URL.createObjectURL(blob) : cv.toDataURL("image/png");
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    if(blob) setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    showToast("포스터 이미지를 준비했어요!");
+  });
+}
+
+function copyResultText(){
+  var cur = window._lastResult;
+  if(!cur) return;
+  var isG = cur.mode==="golfer";
+  var t = isG?GOLF_TYPES[cur.code]:PARENT_TYPES[cur.code];
+  var resultUrl = buildResultShareUrl(cur.mode, cur.code, cur.pcts, cur.name);
+  var lines = [];
+  lines.push("⛳ 나의 골BTI 결과: " + t.emoji + " " + t.name + " (" + cur.code + ")");
+  if(cur.name) lines[0] = "⛳ " + cur.name + " 골BTI 결과: " + t.emoji + " " + t.name + " (" + cur.code + ")";
+  lines.push("— " + t.tag);
+  if(t.sting) lines.push("⚡ 찔리는 한 줄: " + t.sting);
+  if(isG && t.worst) lines.push("💥 최악 궁합: " + t.worst);
+  lines.push("");
+  if(resultUrl){
+    lines.push("👉 내 결과 자세히 보기 & 나도 테스트하기");
+    lines.push(resultUrl);
+  }else{
+    lines.push("👉 나도 골BTI 테스트 해보기!");
+  }
+  var txt = lines.join("\n");
+
+  var box = document.getElementById("copyBox");
+  var pre = document.getElementById("copyText");
+  if(pre) pre.textContent = txt;
+  if(box) box.classList.add("open");
+
+  if(pre && window.getSelection && document.createRange){
+    try{
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand("copy");
+    }catch(e){}
+  }
+  showToast("공유 문구를 열었어요! 길게 눌러 복사하세요.");
+}
+
+function renderCombo(){
+  var g=load("golf_result"), p=load("parent_result");
+  if(!g||!p){ state.view="home"; renderHome(); return; }
+  var gt=GOLF_TYPES[g], pt=PARENT_TYPES[p];
+  var h='<div class="poster"><div class="posterTop"><div class="posterHead"><span>GOLBTI · COMBO</span><span>'+g+' × '+p+'</span></div>'+
+        '<h1 class="posterTitle" style="margin-top:12px">우리 조합 분석</h1>'+
+        '<p class="posterTag">'+gt.emoji+' '+esc(gt.name)+' × '+pt.emoji+' '+esc(pt.name)+'</p></div></div>';
+  h+='<div class="card"><div class="combo"><span class="c">'+gt.emoji+' '+g+'</span><span class="x">×</span><span class="c">'+p+' '+pt.emoji+'</span></div>';
+  h+='<div class="sec"><h3>이 조합의 포인트</h3><p style="margin:0;font-size:14.5px">'+esc(comboLine(g,p))+'</p></div>';
+  h+='<div class="sec"><h3>부모 쪽 한 줄</h3><p style="margin:0;font-size:14.5px">'+esc(pt.fix[0])+'</p></div>';
+  h+='<div class="sec"><h3>골퍼 쪽 한 줄</h3><p style="margin:0;font-size:14.5px">'+esc(gt.fix[0])+'</p></div>';
+  h+='</div><button class="btn line" data-act="home">처음으로</button>';
+  app.innerHTML=h;
+}
+
+function finish(){
+  var st = computeStats(state.mode, state.answers);
+  state.view="result";
+  renderResult(state.mode, st.code, false, st.pcts, null);
+}
+
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-act]");
+  if(!el) return;
+  var act=el.getAttribute("data-act");
+  if(act==="start"){
+    state.mode=el.getAttribute("data-mode"); state.step=0; state.answers=[]; state.view="quiz";
+    window.scrollTo(0,0); renderQuiz();
+  }else if(act==="ans"){
+    var l=el.getAttribute("data-l");
+    var w=parseInt(el.getAttribute("data-w"),10)||1;
+    state.answers.push({l:l,w:w});
+    var len = state.mode==="golfer"?GQ.length:PQ.length;
+    if(state.answers.length>=len){ finish(); }
+    else { state.step=state.answers.length; window.scrollTo(0,0); renderQuiz(); }
+  }else if(act==="back"){
+    if(state.answers.length>0){ state.answers.pop(); state.step=state.answers.length; renderQuiz(); }
+    else { state.view="home"; renderHome(); }
+  }else if(act==="home"){
+    state.view="home"; renderHome(); window.scrollTo(0,0);
+  }else if(act==="result"){
+    var m=el.getAttribute("data-mode");
+    renderResult(m, load(m==="golfer"?"golf_result":"parent_result"), true, null, null);
+  }else if(act==="combo"){
+    renderCombo();
+  }else if(act==="savePoster"){
+    downloadPoster();
+  }else if(act==="copyResult"){
+    copyResultText();
+  }else if(act==="closeCopy"){
+    var b=document.getElementById("copyBox");
+    if(b) b.classList.remove("open");
+  }else if(act==="refreshSubs"){
+    loadSubmissions();
+  }else if(act==="openSub"){
+    var sidx=parseInt(el.getAttribute("data-idx"),10);
+    var sub=(window._subItems||[])[sidx];
+    if(sub){
+      var parsed=parsePctsStr(sub.mode, sub.pcts);
+      renderResult(sub.mode, sub.code, true, parsed, sub.name, false);
+    }
+  }else if(act==="sendToOwner"){
+    var sInp=document.getElementById("saveName");
+    var sName=(sInp?sInp.value:"").trim();
+    var sMsg=document.getElementById("saveMsg");
+    if(!sName){
+      if(sMsg) sMsg.textContent="이름이나 닉네임을 먼저 입력해 주세요.";
+      return;
+    }
+    var cur0=window._lastResult||{mode:el.getAttribute("data-mode"),code:el.getAttribute("data-code"),pcts:null};
+    el.disabled=true;
+    submitToOwner(sName, cur0.mode, cur0.code, cur0.pcts).then(function(){
+      if(sMsg) sMsg.textContent="✅ '"+sName+"' 님 결과를 비공개로 전달했어요!";
+      showToast("전달 완료!");
+    }).catch(function(){
+      el.disabled=false;
+      if(sMsg) sMsg.textContent="전송 중 오류가 났어요. 다시 한 번 눌러 주세요.";
+    });
+  }else if(act==="savePerson"){
+    var inp=document.getElementById("saveName");
+    var name=(inp?inp.value:"").trim();
+    if(!name){
+      var msg=document.getElementById("saveMsg");
+      if(msg) msg.textContent="이름이나 별명을 먼저 입력해 주세요.";
+      return;
+    }
+    var cur=window._lastResult||{mode:el.getAttribute("data-mode"),code:el.getAttribute("data-code"),pcts:null};
+    var hist=loadJSON("golf_mbti_history",[]);
+    var d=new Date();
+    var ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    hist.unshift({name:name,mode:cur.mode,code:cur.code,pcts:cur.pcts,date:ds});
+    if(hist.length>30) hist=hist.slice(0,30);
+    save("golf_mbti_history",JSON.stringify(hist));
+    var msg2=document.getElementById("saveMsg");
+    if(msg2) msg2.textContent="'"+name+"' 님 결과를 저장했어요! 첫 화면에서 언제든 다시 볼 수 있어요.";
+  }else if(act==="openHist"){
+    var idx=parseInt(el.getAttribute("data-idx"),10);
+    var hist2=loadJSON("golf_mbti_history",[]);
+    var item=hist2[idx];
+    if(item) renderResult(item.mode, item.code, true, item.pcts, item.name);
+  }else if(act==="delHist"){
+    e.stopPropagation();
+    var idx2=parseInt(el.getAttribute("data-idx"),10);
+    var hist3=loadJSON("golf_mbti_history",[]);
+    hist3.splice(idx2,1);
+    save("golf_mbti_history",JSON.stringify(hist3));
+    renderHome();
+  }
+});
+
+function initApp(){
+  try{
+    var sp = new URLSearchParams(location.search);
+    var r = sp.get("r");
+    var m = sp.get("m") || "golfer";
+    var p = sp.get("p");
+    var n = sp.get("n") || "";
+    var valid = (m==="golfer" && GOLF_TYPES[r]) || (m==="parent" && PARENT_TYPES[r]);
+    if(r && valid){
+      var pcts = null;
+      if(p){
+        var arr = p.split(",").map(function(x){ return parseInt(x,10); });
+        var pairs = m==="golfer" ? [["A","S"],["J","P"],["E","I"],["T","F"]] : [["C","S"],["R","P"],["D","A"]];
+        if(arr.length===pairs.length && arr.every(function(v){return !isNaN(v);})){
+          pcts = {};
+          pairs.forEach(function(pr, idx){
+            var v = Math.max(0, Math.min(100, arr[idx]));
+            pcts[pr[0]] = v;
+            pcts[pr[1]] = 100 - v;
+          });
+        }
+      }
+      state.view="result";
+      renderResult(m, r, true, pcts, n, true);
+      return;
+    }
+  }catch(e){}
+  renderHome();
+}
+
+initApp();
+</script>
+</body>
+</html>
